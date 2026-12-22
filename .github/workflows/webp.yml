@@ -1,0 +1,45 @@
+name: Convert images to WebP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webp
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Installed outside the repo so no package.json lands on Hostinger.
+      - name: Install sharp
+        run: npm install --no-save --prefix "$RUNNER_TEMP/sharp" sharp@0.33
+
+      - name: Convert
+        run: NODE_PATH="$RUNNER_TEMP/sharp/node_modules" node .github/scripts/to-webp.cjs
+
+      - name: Commit
+        run: |
+          git add -A images '*.html' '*.css' '*.js' '*.xml'
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Convert uploaded images to WebP"
+          git pull --rebase
+          git push

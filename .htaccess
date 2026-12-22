@@ -3,6 +3,8 @@ ErrorDocument 404 /404.html
 
 AddType image/webp .webp
 
+RedirectMatch 404 ^/\.github(/|$)
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.lehspirit\.com$ [NC]
