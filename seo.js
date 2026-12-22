@@ -32,6 +32,10 @@
       img.alt = isThai() ? img.dataset.altTh : img.dataset.altEn;
     });
 
+    document.querySelectorAll("[data-label-en]").forEach((node) => {
+      node.setAttribute("aria-label", isThai() ? node.dataset.labelTh : node.dataset.labelEn);
+    });
+
     setContent('meta[property="og:title"]', document.title);
     setContent('meta[name="twitter:title"]', document.title);
     setContent('meta[property="og:locale"]', isThai() ? "th_TH" : "en_US");
@@ -59,7 +63,7 @@
 
   const showNotice = () => {
     try {
-      if (localStorage.getItem(NOTICE_KEY)) return;
+      if (localStorage.getItem(NOTICE_KEY) || sessionStorage.getItem(NOTICE_KEY)) return;
     } catch (err) {
       return;
     }
@@ -71,15 +75,20 @@
         <span class="en">No tracking cookies here. We only remember your language on this device. <a href="/privacy.html">Privacy policy</a></span>
         <span class="th">เว็บนี้ไม่มีคุกกี้ติดตาม เราจำแค่ภาษาที่คุณเลือกไว้บนอุปกรณ์นี้ <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></span>
       </p>
-      <button type="button" class="btn btn-fill"><span class="en">OK</span><span class="th">ตกลง</span></button>`;
-    bar.querySelector("button").addEventListener("click", () => {
+      <button type="button" class="btn btn-fill notice-ok"><span class="en">OK</span><span class="th">ตกลง</span></button>
+      <button type="button" class="notice-close" aria-label="Close" data-label-en="Close" data-label-th="ปิด"><span aria-hidden="true">×</span></button>`;
+    const close = bar.querySelector(".notice-close");
+    close.setAttribute("aria-label", isThai() ? close.dataset.labelTh : close.dataset.labelEn);
+    const dismiss = (storage) => {
       try {
-        localStorage.setItem(NOTICE_KEY, "1");
+        storage.setItem(NOTICE_KEY, "1");
       } catch (err) {
-        /* hide for this visit */
+        /* hide for this page view */
       }
       bar.remove();
-    });
+    };
+    bar.querySelector(".notice-ok").addEventListener("click", () => dismiss(localStorage));
+    close.addEventListener("click", () => dismiss(sessionStorage));
     document.body.append(bar);
   };
 

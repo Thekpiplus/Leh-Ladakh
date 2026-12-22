@@ -1716,6 +1716,30 @@ input[type="range"] {
   background: var(--cream);
 }
 
+.notice-close {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.7rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(243, 236, 221, 0.35);
+  border-radius: 50%;
+  background: var(--indigo-deep);
+  color: var(--cream);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 25, 46, 0.28);
+}
+
+.notice-close:hover,
+.notice-close:focus-visible {
+  background: var(--apricot-deep);
+}
+
 .site-footer a {
   color: var(--cream);
   text-underline-offset: 0.2rem;
