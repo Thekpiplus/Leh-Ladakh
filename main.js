@@ -3,9 +3,6 @@ const PEOPLE = [
   { name: "Tengeleck", th: "เต็งเกเล็ก", wa: "918899114489" },
   { name: "Isara", th: "อิศรา", wa: "66826356266" },
 ];
-const CONTACT = {
-  email: "",
-};
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
@@ -18,7 +15,6 @@ const daysNights = document.querySelector("#days-nights");
 const daysMin = document.querySelector("#days-min");
 const output = document.querySelector("#plan-output");
 const copyDays = document.querySelector("#copy-days");
-const contactLine = document.querySelector("#contact-line");
 const arrivalDate = document.querySelector("#arrival-date");
 const departureDate = document.querySelector("#departure-date");
 
@@ -43,27 +39,12 @@ const seasonLines = [
 const seasonLine = document.querySelector("#season-line");
 if (seasonLine) {
   const line = seasonLines[new Date().getMonth()];
-  const en = seasonLine.querySelector(".en");
-  const th = seasonLine.querySelector(".th");
-  if (en && th) {
-    en.textContent = line.en;
-    th.textContent = line.th;
-  } else {
-    seasonLine.textContent = line.en;
-  }
+  seasonLine.querySelector(".en").textContent = line.en;
+  seasonLine.querySelector(".th").textContent = line.th;
 }
 
 const nowMonth = document.querySelector(`[data-month="${new Date().getMonth()}"]`);
 if (nowMonth) nowMonth.classList.add("is-now");
-
-if (CONTACT.email && contactLine) {
-  contactLine.textContent = "";
-  contactLine.append("Leh, Ladakh — ");
-  const link = document.createElement("a");
-  link.href = `mailto:${CONTACT.email}`;
-  link.textContent = CONTACT.email;
-  contactLine.append(link);
-}
 
 const setHeader = () => {
   header.classList.toggle("is-solid", window.scrollY > 24);
@@ -76,14 +57,8 @@ const setMenu = (open) => {
   header.classList.toggle("is-open", open);
   toggle.setAttribute("aria-expanded", String(open));
   const menuLabel = toggle.querySelector(".nav-toggle-label");
-  const menuEn = menuLabel.querySelector(".en");
-  const menuTh = menuLabel.querySelector(".th");
-  if (menuEn && menuTh) {
-    menuEn.textContent = open ? "Close" : "Menu";
-    menuTh.textContent = open ? "ปิด" : "เมนู";
-  } else {
-    menuLabel.textContent = open ? "Close" : "Menu";
-  }
+  menuLabel.querySelector(".en").textContent = open ? "Close" : "Menu";
+  menuLabel.querySelector(".th").textContent = open ? "ปิด" : "เมนู";
   document.body.style.overflow = open ? "hidden" : "";
 };
 
@@ -481,15 +456,6 @@ requestForm.addEventListener("submit", (event) => {
     "The note is ready. Open WhatsApp for Tashi, Tengeleck, or Isara. If it does not open, copy the note.",
     "บันทึกพร้อมแล้ว เปิด WhatsApp ของทาชิ เต็งเกเล็ก หรืออิศรา หากไม่เปิด ให้คัดลอกบันทึก"
   );
-
-  if (CONTACT.email) {
-    const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Drive with Leh Spirit")}&body=${encodeURIComponent(message)}`;
-    status.textContent = pick(
-      "Your email app should open with this note. If it does not, copy it below.",
-      "แอปอีเมลน่าจะเปิดพร้อมบันทึกนี้ หากไม่เปิด ให้คัดลอกด้านล่าง"
-    );
-    window.location.href = mailto;
-  }
 
   if (window.LehTrack) {
     window.LehTrack("trip_request", {

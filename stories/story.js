@@ -8,10 +8,6 @@ const setLang = (lang) => {
   document.querySelectorAll("[data-set-lang]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.setLang === next));
   });
-  const title = document.querySelector("title");
-  if (title && title.dataset.titleEn) {
-    document.title = next === "th" ? title.dataset.titleTh : title.dataset.titleEn;
-  }
   try {
     localStorage.setItem("leh-lang", next);
   } catch (err) {
@@ -40,12 +36,8 @@ if (toggle && nav) {
     document.querySelector(".site-header").classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     const menuLabel = toggle.querySelector(".nav-toggle-label");
-    const menuEn = menuLabel.querySelector(".en");
-    const menuTh = menuLabel.querySelector(".th");
-    if (menuEn && menuTh) {
-      menuEn.textContent = open ? "Close" : "Menu";
-      menuTh.textContent = open ? "ปิด" : "เมนู";
-    }
+    menuLabel.querySelector(".en").textContent = open ? "Close" : "Menu";
+    menuLabel.querySelector(".th").textContent = open ? "ปิด" : "เมนู";
     document.body.style.overflow = open ? "hidden" : "";
   };
 
