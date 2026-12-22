@@ -55,10 +55,39 @@
     });
   };
 
+  const NOTICE_KEY = "leh-notice";
+
+  const showNotice = () => {
+    try {
+      if (localStorage.getItem(NOTICE_KEY)) return;
+    } catch (err) {
+      return;
+    }
+    const bar = document.createElement("aside");
+    bar.className = "notice-bar";
+    bar.setAttribute("aria-label", "Privacy");
+    bar.innerHTML = `
+      <p>
+        <span class="en">No tracking cookies here. We only remember your language on this device. <a href="/privacy.html">Privacy policy</a></span>
+        <span class="th">เว็บนี้ไม่มีคุกกี้ติดตาม เราจำแค่ภาษาที่คุณเลือกไว้บนอุปกรณ์นี้ <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></span>
+      </p>
+      <button type="button" class="btn btn-fill"><span class="en">OK</span><span class="th">ตกลง</span></button>`;
+    bar.querySelector("button").addEventListener("click", () => {
+      try {
+        localStorage.setItem(NOTICE_KEY, "1");
+      } catch (err) {
+        /* hide for this visit */
+      }
+      bar.remove();
+    });
+    document.body.append(bar);
+  };
+
   window.LehSeo = { apply };
   const start = () => {
     apply();
     watchTop();
+    showNotice();
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
