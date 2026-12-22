@@ -1658,6 +1658,17 @@ input[type="range"] {
   letter-spacing: -0.02em;
 }
 
+[data-page="missing"] main {
+  min-height: calc(100vh - 12rem);
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
 .policy h2 {
   margin: 2.2rem 0 0.7rem;
   font-size: var(--t-name);
