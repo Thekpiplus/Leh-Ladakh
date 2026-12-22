@@ -17,14 +17,15 @@ RedirectMatch 404 ^/\.github(/|$)
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml text/plain
 </IfModule>
 
-# CSS, JS, and images keep the same file names when they change, so cache them for a week rather than a year.
+# CSS and JS links carry ?v=YYYYMMDD; bump it in every page when they change.
+# They also expire after an hour, so a forgotten bump only delays an update briefly.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 hour"
   ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType text/javascript "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
