@@ -491,6 +491,14 @@ requestForm.addEventListener("submit", (event) => {
     window.location.href = mailto;
   }
 
+  if (window.LehTrack) {
+    window.LehTrack("trip_request", {
+      guests,
+      has_dates: Boolean(data.arrivalDate && data.departureDate),
+      contact_method: email && !phone ? "email" : "whatsapp",
+    });
+  }
+
   requestForm.querySelector(".form-fields").hidden = true;
   document.querySelector("#form-success").hidden = false;
 });

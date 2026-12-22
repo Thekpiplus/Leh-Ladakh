@@ -86,6 +86,41 @@
     document.body.append(link);
   };
 
+  const CONTACTS = {
+    "919596824268": "Tashi",
+    "918899114489": "Tengeleck",
+    "66826356266": "Isara",
+  };
+
+  const track = (event, params) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, ...params });
+  };
+
+  const watchContacts = () => {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="https://wa.me/"], a[href^="tel:"]');
+      if (!link) return;
+      const match = link.getAttribute("href").match(/^(?:https:\/\/wa\.me\/|tel:)\+?([\d\s-]+)/);
+      const number = match ? match[1].replace(/\D/g, "") : "";
+      const section = link.closest("section[id]");
+      const where = link.classList.contains("cta-float")
+        ? "floating_button"
+        : link.closest("#whatsapp-links")
+          ? "request_form"
+          : section
+            ? section.id
+            : document.body.dataset.page || "page";
+      track(link.href.startsWith("tel:") ? "phone_click" : "whatsapp_click", {
+        contact_name: CONTACTS[number] || "other",
+        link_location: where,
+        page_type: document.body.dataset.page || "page",
+      });
+    });
+  };
+
+  window.LehTrack = track;
+
   const CONSENT_KEY = "leh-consent";
 
   const setConsent = (choice) => {
@@ -155,6 +190,7 @@
     showCta();
     showNotice();
     watchSettings();
+    watchContacts();
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
