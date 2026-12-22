@@ -5,7 +5,7 @@
   --bone-deep: #e4d6bc;
   --cream: #f3ecdd;
   --ink: #2a2724;
-  --ink-soft: #8a8279;
+  --ink-soft: #645c53;
   --apricot: #c29a5b;
   --apricot-deep: #8c3a2b;
   --line: rgba(42, 39, 36, 0.16);
@@ -1007,10 +1007,11 @@ input[type="range"] {
 }
 
 .ask .label {
-  color: var(--apricot);
+  color: #dcbb88;
 }
 
-.ask p {
+.ask p,
+.ask .people-role {
   color: var(--bone-deep);
 }
 

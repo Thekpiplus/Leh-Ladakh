@@ -188,7 +188,11 @@
     apply();
     watchTop();
     showCta();
-    showNotice();
+    const loaded = new Promise((done) => {
+      if (document.readyState === "complete") done();
+      else window.addEventListener("load", done, { once: true });
+    }).then(() => (document.fonts ? document.fonts.ready : null));
+    Promise.race([loaded, new Promise((done) => setTimeout(done, 4000))]).then(() => showNotice());
     watchSettings();
     watchContacts();
   };
