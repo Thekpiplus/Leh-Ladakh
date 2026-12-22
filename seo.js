@@ -28,6 +28,10 @@
       keywords.setAttribute("content", isThai() ? keywords.dataset.th : keywords.dataset.en);
     }
 
+    document.querySelectorAll("img[data-alt-en]").forEach((img) => {
+      img.alt = isThai() ? img.dataset.altTh : img.dataset.altEn;
+    });
+
     setContent('meta[property="og:title"]', document.title);
     setContent('meta[name="twitter:title"]', document.title);
     setContent('meta[property="og:locale"]', isThai() ? "th_TH" : "en_US");
