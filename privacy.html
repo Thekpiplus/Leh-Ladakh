@@ -3,12 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (localStorage.getItem('leh-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+      } catch (e) {}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NL7LMT3T"></script>
     <title data-title-en="Privacy policy — Leh Spirit" data-title-th="นโยบายความเป็นส่วนตัว — Leh Spirit">Privacy policy — Leh Spirit</title>
     <meta
       name="description"
-      content="What Leh Spirit keeps about you: no tracking cookies, your language choice on your own device, and the WhatsApp notes you choose to send."
-      data-en="What Leh Spirit keeps about you: no tracking cookies, your language choice on your own device, and the WhatsApp notes you choose to send."
-      data-th="สิ่งที่ Leh Spirit เก็บเกี่ยวกับคุณ ไม่มีคุกกี้ติดตาม จำภาษาที่เลือกไว้บนอุปกรณ์ของคุณ และบันทึก WhatsApp ที่คุณเลือกส่งเอง"
+      content="What Leh Spirit keeps about you: Google Analytics cookies only if you accept, your language choice on your own device, and the WhatsApp notes you send."
+      data-en="What Leh Spirit keeps about you: Google Analytics cookies only if you accept, your language choice on your own device, and the WhatsApp notes you send."
+      data-th="สิ่งที่ Leh Spirit เก็บเกี่ยวกับคุณ คุกกี้ Google Analytics เฉพาะเมื่อคุณอนุญาต ภาษาที่เลือกบนอุปกรณ์ของคุณ และบันทึก WhatsApp ที่คุณส่งเอง"
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Leh Spirit" />
@@ -17,14 +33,14 @@
     <meta property="og:site_name" content="Leh Spirit" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Privacy policy — Leh Spirit" />
-    <meta property="og:description" content="What Leh Spirit keeps about you: no tracking cookies, your language choice on your own device, and the WhatsApp notes you choose to send." />
+    <meta property="og:description" content="What Leh Spirit keeps about you: Google Analytics cookies only if you accept, your language choice on your own device, and the WhatsApp notes you send." />
     <meta property="og:url" content="https://lehspirit.com/privacy.html" />
     <meta property="og:image" content="https://lehspirit.com/images/share-pangong.jpg" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="th_TH" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Privacy policy — Leh Spirit" />
-    <meta name="twitter:description" content="What Leh Spirit keeps about you: no tracking cookies, your language choice on your own device, and the WhatsApp notes you choose to send." />
+    <meta name="twitter:description" content="What Leh Spirit keeps about you: Google Analytics cookies only if you accept, your language choice on your own device, and the WhatsApp notes you send." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -43,7 +59,7 @@
             "url": "https://lehspirit.com/privacy.html",
             "name": "Privacy policy — Leh Spirit",
             "inLanguage": "en",
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-23",
             "publisher": { "@id": "https://lehspirit.com/#leh-spirit" }
           },
           {
@@ -93,7 +109,7 @@
           <a href="/"><span class="en">Leh Spirit</span><span class="th">Leh Spirit</span></a>
           <span><span class="en">Privacy policy</span><span class="th">นโยบายความเป็นส่วนตัว</span></span>
         </nav>
-        <p class="label"><span class="en">Updated 22 December 2026</span><span class="th">ปรับปรุงเมื่อ 22 ธันวาคม 2026</span></p>
+        <p class="label"><span class="en">Updated 23 December 2026</span><span class="th">ปรับปรุงเมื่อ 23 ธันวาคม 2026</span></p>
         <h1>
           <span class="en">Privacy policy</span>
           <span class="th">นโยบายความเป็นส่วนตัว</span>
@@ -111,20 +127,26 @@
 
         <h2><span class="en">Cookies</span><span class="th">คุกกี้</span></h2>
         <p>
-          <span class="en">This website sets no cookies. There is no analytics, no advertising, no tracking pixel, and no account to sign in to.</span>
-          <span class="th">เว็บไซต์นี้ไม่ตั้งคุกกี้ ไม่มีระบบวิเคราะห์ผู้เข้าชม ไม่มีโฆษณา ไม่มีพิกเซลติดตาม และไม่มีบัญชีให้ล็อกอิน</span>
+          <span class="en">We use Google Analytics, through Google Tag Manager, to count visits and see which pages are useful. It sets cookies only if you press “Accept” in the cookie notice. Until then, and if you press “Decline”, no analytics cookies are set. There is no advertising and no account to sign in to.</span>
+          <span class="th">เราใช้ Google Analytics ผ่าน Google Tag Manager เพื่อนับการเข้าชมและดูว่าหน้าไหนมีประโยชน์ คุกกี้จะถูกตั้งเฉพาะเมื่อคุณกด “อนุญาต” ในประกาศคุกกี้ ก่อนหน้านั้น หรือถ้าคุณกด “ไม่อนุญาต” จะไม่มีคุกกี้วิเคราะห์ เว็บนี้ไม่มีโฆษณาและไม่มีบัญชีให้ล็อกอิน</span>
         </p>
+        <ul>
+          <li><span class="en"><code>_ga</code> and <code>_ga_*</code> (Google Analytics, only after you accept) tell one visit from another. They last up to two years. Google Analytics does not store your IP address.</span><span class="th"><code>_ga</code> และ <code>_ga_*</code> (Google Analytics เฉพาะเมื่อคุณอนุญาต) ใช้แยกการเข้าชมแต่ละครั้ง อยู่ได้นานสูงสุดสองปี Google Analytics ไม่เก็บ IP address ของคุณ</span></li>
+        </ul>
         <p>
-          <span class="en">Your browser keeps two small notes on your own device, in local storage. They are never sent to us:</span>
-          <span class="th">เบราว์เซอร์ของคุณเก็บบันทึกเล็ก ๆ สองอย่างไว้บนอุปกรณ์ของคุณเอง ใน local storage และไม่ถูกส่งมาหาเรา:</span>
+          <span class="en">Your browser also keeps two small notes on your own device, in local storage. They are never sent to us:</span>
+          <span class="th">เบราว์เซอร์ของคุณยังเก็บบันทึกเล็ก ๆ สองอย่างไว้บนอุปกรณ์ของคุณเอง ใน local storage และไม่ถูกส่งมาหาเรา:</span>
         </p>
         <ul>
           <li><span class="en"><code>leh-lang</code> remembers whether you read in English or Thai.</span><span class="th"><code>leh-lang</code> จำว่าคุณอ่านภาษาอังกฤษหรือภาษาไทย</span></li>
-          <li><span class="en"><code>leh-notice</code> remembers that you closed the privacy notice.</span><span class="th"><code>leh-notice</code> จำว่าคุณปิดประกาศความเป็นส่วนตัวแล้ว</span></li>
+          <li><span class="en"><code>leh-consent</code> remembers whether you accepted or declined analytics cookies.</span><span class="th"><code>leh-consent</code> จำว่าคุณอนุญาตหรือไม่อนุญาตคุกกี้วิเคราะห์</span></li>
         </ul>
         <p>
-          <span class="en">Clearing this site's data in your browser removes both.</span>
-          <span class="th">ล้างข้อมูลของเว็บนี้ในเบราว์เซอร์ แล้วทั้งสองอย่างจะหายไป</span>
+          <span class="en">You can change your mind at any time.</span>
+          <span class="th">คุณเปลี่ยนใจได้ทุกเมื่อ</span>
+        </p>
+        <p>
+          <button type="button" class="btn btn-line" data-cookie-settings><span class="en">Cookie settings</span><span class="th">ตั้งค่าคุกกี้</span></button>
         </p>
 
         <h2><span class="en">When you write to us</span><span class="th">เมื่อคุณเขียนถึงเรา</span></h2>
@@ -140,6 +162,7 @@
         <h2><span class="en">Services the page loads</span><span class="th">บริการที่หน้าเว็บโหลด</span></h2>
         <ul>
           <li><span class="en"><strong>Hostinger</strong> hosts the site. Like every web server, it keeps standard logs (IP address, browser, page, and time) for security and to keep the site running.</span><span class="th"><strong>Hostinger</strong> เป็นผู้ให้บริการโฮสต์เว็บ เหมือนเว็บเซิร์ฟเวอร์ทั่วไป ระบบเก็บ log มาตรฐาน (IP address เบราว์เซอร์ หน้าที่เปิด และเวลา) เพื่อความปลอดภัยและให้เว็บทำงานได้</span></li>
+          <li><span class="en"><strong>Google Tag Manager and Google Analytics</strong> load on every page. Before you choose, they run without cookies and send Google only basic, unidentified signals. After you accept, Google Analytics records the pages you view, roughly where you are (country or city), and your device type. Google's privacy policy applies.</span><span class="th"><strong>Google Tag Manager และ Google Analytics</strong> โหลดทุกหน้า ก่อนคุณเลือก ทั้งสองทำงานโดยไม่มีคุกกี้ และส่งให้ Google แค่สัญญาณพื้นฐานที่ระบุตัวคุณไม่ได้ หลังคุณอนุญาต Google Analytics จะบันทึกหน้าที่คุณเปิด ตำแหน่งคร่าว ๆ (ประเทศหรือเมือง) และประเภทอุปกรณ์ เป็นไปตามนโยบายความเป็นส่วนตัวของ Google</span></li>
           <li><span class="en"><strong>Google Fonts</strong> supplies the typefaces. Your browser asks Google for them, so Google sees your IP address. Google's privacy policy applies.</span><span class="th"><strong>Google Fonts</strong> ให้บริการฟอนต์ เบราว์เซอร์ของคุณขอฟอนต์จาก Google จึงทำให้ Google เห็น IP address ของคุณ เป็นไปตามนโยบายความเป็นส่วนตัวของ Google</span></li>
         </ul>
 
@@ -155,8 +178,8 @@
 
         <h2><span class="en">Changes</span><span class="th">การเปลี่ยนแปลง</span></h2>
         <p>
-          <span class="en">If the site starts to use cookies or analytics, this page changes first, and the notice will ask before anything optional is turned on.</span>
-          <span class="th">ถ้าเว็บเริ่มใช้คุกกี้หรือระบบวิเคราะห์ หน้านี้จะถูกแก้ก่อน และประกาศจะถามคุณก่อนเปิดใช้สิ่งที่ไม่จำเป็น</span>
+          <span class="en">If the site starts to use other cookies, advertising, or new services, this page changes first, and the notice will ask again before anything optional is turned on.</span>
+          <span class="th">ถ้าเว็บเริ่มใช้คุกกี้อื่น โฆษณา หรือบริการใหม่ หน้านี้จะถูกแก้ก่อน และประกาศจะถามคุณอีกครั้งก่อนเปิดใช้สิ่งที่ไม่จำเป็น</span>
         </p>
       </article>
     </main>

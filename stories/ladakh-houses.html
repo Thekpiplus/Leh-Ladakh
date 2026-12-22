@@ -3,6 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (localStorage.getItem('leh-consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+      } catch (e) {}
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NL7LMT3T"></script>
     <title data-title-en="Why so many houses in Ladakh look unfinished — Leh Spirit" data-title-th="ทำไมบ้านหลายหลังใน Ladakh ดูยังไม่เสร็จ — Leh Spirit">Why so many houses in Ladakh look unfinished — Leh Spirit</title>
     <meta
       name="description"

@@ -1586,7 +1586,7 @@ input[type="range"] {
 }
 
 .story {
-  width: min(40rem, 100%);
+  width: min(40rem, calc(100% - 2.5rem));
   margin-inline: auto;
   padding: clamp(2.4rem, 6vw, 4.2rem) 0 1rem;
 }
@@ -1717,10 +1717,25 @@ input[type="range"] {
   text-underline-offset: 0.2rem;
 }
 
+.notice-actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
 .notice-bar .btn-fill {
   flex: none;
   background: var(--apricot);
   color: var(--ink);
+}
+
+.notice-bar .btn-line {
+  border-color: rgba(243, 236, 221, 0.6);
+  color: var(--cream);
+}
+
+.notice-bar .btn-line:hover {
+  border-color: var(--cream);
 }
 
 .notice-bar .btn-fill:hover {

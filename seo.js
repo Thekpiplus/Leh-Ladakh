@@ -86,37 +86,66 @@
     document.body.append(link);
   };
 
-  const NOTICE_KEY = "leh-notice";
+  const CONSENT_KEY = "leh-consent";
 
-  const showNotice = () => {
+  const setConsent = (choice) => {
     try {
-      if (localStorage.getItem(NOTICE_KEY) || sessionStorage.getItem(NOTICE_KEY)) return;
+      localStorage.setItem(CONSENT_KEY, choice);
     } catch (err) {
-      return;
+      /* the choice holds for this page view */
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: choice });
+    }
+  };
+
+  const showNotice = (force) => {
+    if (document.querySelector(".notice-bar")) return;
+    if (!force) {
+      try {
+        if (localStorage.getItem(CONSENT_KEY) || sessionStorage.getItem(CONSENT_KEY)) return;
+      } catch (err) {
+        return;
+      }
     }
     const bar = document.createElement("aside");
     bar.className = "notice-bar";
-    bar.setAttribute("aria-label", "Privacy");
+    bar.setAttribute("aria-label", "Cookies");
     bar.innerHTML = `
       <p>
-        <span class="en">No tracking cookies here. We only remember your language on this device. <a href="/privacy.html">Privacy policy</a></span>
-        <span class="th">เว็บนี้ไม่มีคุกกี้ติดตาม เราจำแค่ภาษาที่คุณเลือกไว้บนอุปกรณ์นี้ <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></span>
+        <span class="en">May we use Google Analytics cookies to see which pages help people? Nothing is set unless you allow it. <a href="/privacy.html">Privacy policy</a></span>
+        <span class="th">ขออนุญาตใช้คุกกี้ Google Analytics เพื่อดูว่าหน้าไหนมีประโยชน์ ถ้าคุณไม่อนุญาต จะไม่มีคุกกี้นี้ <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></span>
       </p>
-      <button type="button" class="btn btn-fill notice-ok"><span class="en">OK</span><span class="th">ตกลง</span></button>
-      <button type="button" class="notice-close" aria-label="Close" data-label-en="Close" data-label-th="ปิด"><span aria-hidden="true">×</span></button>`;
+      <div class="notice-actions">
+        <button type="button" class="btn btn-line notice-no"><span class="en">Decline</span><span class="th">ไม่อนุญาต</span></button>
+        <button type="button" class="btn btn-fill notice-ok"><span class="en">Accept</span><span class="th">อนุญาต</span></button>
+      </div>
+      <button type="button" class="notice-close" data-label-en="Close" data-label-th="ปิด"><span aria-hidden="true">×</span></button>`;
     const close = bar.querySelector(".notice-close");
     close.setAttribute("aria-label", isThai() ? close.dataset.labelTh : close.dataset.labelEn);
-    const dismiss = (storage) => {
+    bar.querySelector(".notice-ok").addEventListener("click", () => {
+      setConsent("granted");
+      bar.remove();
+    });
+    bar.querySelector(".notice-no").addEventListener("click", () => {
+      setConsent("denied");
+      bar.remove();
+    });
+    close.addEventListener("click", () => {
       try {
-        storage.setItem(NOTICE_KEY, "1");
+        sessionStorage.setItem(CONSENT_KEY, "later");
       } catch (err) {
         /* hide for this page view */
       }
       bar.remove();
-    };
-    bar.querySelector(".notice-ok").addEventListener("click", () => dismiss(localStorage));
-    close.addEventListener("click", () => dismiss(sessionStorage));
+    });
     document.body.append(bar);
+  };
+
+  const watchSettings = () => {
+    document.querySelectorAll("[data-cookie-settings]").forEach((button) => {
+      button.addEventListener("click", () => showNotice(true));
+    });
   };
 
   window.LehSeo = { apply };
@@ -125,6 +154,7 @@
     watchTop();
     showCta();
     showNotice();
+    watchSettings();
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
