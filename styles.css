@@ -37,6 +37,7 @@
   --track-label: 0.2em;
   --track-wordmark: 0.24em;
   --wrap: 72rem;
+  --measure: 60rem;
 }
 
 html:lang(th) {
@@ -141,6 +142,22 @@ a {
 .wrap {
   width: min(var(--wrap), calc(100% - 2.5rem));
   margin-inline: auto;
+}
+
+.lede,
+.section-head,
+.spirit-copy,
+.us-grid p,
+.car-grid p,
+.ask p,
+.ask-where,
+.day-copy,
+.route-list p,
+#flying .story-close,
+.month p,
+.notes details p,
+.site-footer p {
+  max-width: var(--measure);
 }
 
 .site-header {
@@ -433,7 +450,6 @@ h2 em,
 }
 
 .lede {
-  max-width: 38rem;
   margin-bottom: 0;
   color: var(--cream);
   font-family: var(--font-text);
@@ -765,7 +781,6 @@ html:lang(th) .route-line {
 }
 
 .section-head {
-  max-width: 38rem;
   margin-bottom: 2rem;
 }
 
@@ -796,10 +811,6 @@ h3 {
 .fine {
   margin-bottom: 0;
   color: var(--ink-soft);
-}
-
-.spirit-copy {
-  max-width: 40rem;
 }
 
 .spirit-copy p {
@@ -855,7 +866,6 @@ h3 {
 
 .us-grid p,
 .car-grid p {
-  max-width: 40rem;
   color: var(--ink-soft);
 }
 
@@ -1061,7 +1071,6 @@ input[type="range"] {
 .ask p,
 .ask-where {
   color: var(--bone-deep);
-  max-width: 34rem;
 }
 
 .ask a {
@@ -1283,7 +1292,6 @@ input[type="range"] {
 
 .day-copy {
   margin-bottom: 0.8rem;
-  max-width: 40rem;
 }
 
 .alt-track {
@@ -1346,12 +1354,7 @@ input[type="range"] {
 
 .route-list p:last-child {
   margin-bottom: 0;
-  max-width: 42rem;
   color: var(--ink-soft);
-}
-
-#flying .route-list p {
-  max-width: 42rem;
 }
 
 #flying .route-list p:not(.stay-line):not(.route-time) {
@@ -1363,7 +1366,6 @@ input[type="range"] {
 }
 
 #flying .story-close {
-  max-width: 40rem;
   margin-top: 1.6rem;
 }
 
@@ -1431,7 +1433,6 @@ input[type="range"] {
 .month p {
   margin-bottom: 0;
   color: var(--ink-soft);
-  max-width: 36rem;
 }
 
 .month-sky {
@@ -1494,7 +1495,6 @@ input[type="range"] {
 
 .notes details p {
   margin: 0 0 1.15rem;
-  max-width: 40rem;
   color: var(--ink-soft);
 }
 
@@ -1673,7 +1673,6 @@ input[type="range"] {
 
 .site-footer p {
   margin-bottom: 0.35rem;
-  max-width: 36rem;
 }
 
 .footer-meta {
