@@ -888,6 +888,10 @@ h3 {
   line-height: 1.3;
 }
 
+.hero .tibetan {
+  color: inherit;
+}
+
 .jullay-sign .tibetan {
   margin-right: 0.4rem;
   font-style: normal;
