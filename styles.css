@@ -11,9 +11,9 @@
   --line: rgba(42, 39, 36, 0.16);
   --flag-h: 6px;
   --header-h: 4.5rem;
-  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
-  --font-text: "EB Garamond", Georgia, serif;
-  --font-label: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", "Cormorant Fallback Times", Georgia, serif;
+  --font-text: "EB Garamond", "Garamond Fallback", "Garamond Fallback Times", Georgia, serif;
+  --font-label: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, monospace;
   --font-tibetan: "Noto Serif Tibetan", "Jomolhari", serif;
   --t-label: 0.75rem;
   --t-small: 0.875rem;
@@ -37,6 +37,65 @@
   --track-wordmark: 0.24em;
   --wrap: 72rem;
   --measure: 60rem;
+}
+
+/* Local fonts scaled to the web fonts' widths, so text does not reflow when they arrive.
+   Georgia covers Windows and macOS; Times New Roman and Liberation Serif cover Linux. */
+@font-face {
+  font-family: "Garamond Fallback";
+  src: local("Georgia");
+  size-adjust: 86.5%;
+}
+
+@font-face {
+  font-family: "Garamond Fallback";
+  font-style: italic;
+  src: local("Georgia Italic");
+  size-adjust: 82.4%;
+}
+
+@font-face {
+  font-family: "Garamond Fallback Times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 93.7%;
+}
+
+@font-face {
+  font-family: "Garamond Fallback Times";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 91.3%;
+}
+
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia");
+  size-adjust: 88.1%;
+}
+
+@font-face {
+  font-family: "Cormorant Fallback";
+  font-style: italic;
+  src: local("Georgia Italic");
+  size-adjust: 78.8%;
+}
+
+@font-face {
+  font-family: "Cormorant Fallback Times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 95.3%;
+}
+
+@font-face {
+  font-family: "Cormorant Fallback Times";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 87.3%;
+}
+
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
 }
 
 html:lang(th) {
