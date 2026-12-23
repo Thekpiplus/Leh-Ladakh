@@ -74,20 +74,17 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500&family=Noto+Serif+Thai:wght@300;400;500&family=Taviraj:ital,wght@0,400;0,500;1,400&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@500&text=%E0%BD%87%E0%BD%B4%E0%BC%8B%E0%BD%A3%E0%BD%BA%E0%BC%8D&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
+    <script>
+      window.addEventListener('load', function () {
+        document.querySelectorAll('link[data-font-href]').forEach(function (link) {
+          link.href = link.getAttribute('data-font-href');
+        });
+      });
+    </script>
+    <link rel="stylesheet" data-font-href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500&family=Noto+Serif+Thai:wght@300;400;500&family=Taviraj:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="stylesheet" data-font-href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@500&text=%E0%BD%87%E0%BD%B4%E0%BC%8B%E0%BD%A3%E0%BD%BA%E0%BC%8D&display=swap" />
     <link rel="preload" as="image" href="images/pangong-hero.webp" imagesrcset="images/pangong-hero-640.webp 640w, images/pangong-hero-800.webp 800w, images/pangong-hero.webp 1024w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261224a" />
+    <link rel="stylesheet" href="styles.css?v=20261224b" />
     <script type="application/ld+json" id="seo-ld">
       {
         "@context": "https://schema.org",
@@ -1070,8 +1067,8 @@
       <span class="th">ขึ้นบน</span>
     </a>
 
-    <script src="seo.js?v=20261224a" defer fetchpriority="low"></script>
-    <script src="planner.js?v=20261224a" defer fetchpriority="low"></script>
-    <script src="main.js?v=20261224a" defer fetchpriority="low"></script>
+    <script src="seo.js?v=20261224b" defer fetchpriority="low"></script>
+    <script src="planner.js?v=20261224b" defer fetchpriority="low"></script>
+    <script src="main.js?v=20261224b" defer fetchpriority="low"></script>
   </body>
 </html>
