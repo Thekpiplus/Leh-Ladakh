@@ -18,7 +18,22 @@
       } catch (e) {}
       gtag('js', new Date());
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBLS9W99"></script>
+    <script>
+      (function () {
+        var started = false;
+        var kinds = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'];
+        function start() {
+          if (started) return;
+          started = true;
+          kinds.forEach(function (kind) { window.removeEventListener(kind, start, true); });
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NBLS9W99';
+          document.head.appendChild(tag);
+        }
+        kinds.forEach(function (kind) { window.addEventListener(kind, start, { capture: true, passive: true }); });
+      })();
+    </script>
     <title data-title-en="Leh Spirit — Leh and Ladakh, the road outside, the journey inside" data-title-th="Leh Spirit — Leh และลาดักข์ ถนนอยู่ข้างนอก การเดินทางอยู่ข้างใน">Leh Spirit — Leh and Ladakh, the road outside, the journey inside</title>
     <meta
       name="description"
@@ -65,8 +80,8 @@
       media="print"
       onload="this.media='all'"
     />
-    <link rel="preload" as="image" href="images/pangong-hero.webp" imagesrcset="images/pangong-hero-640.webp 640w, images/pangong-hero.webp 1024w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261223d" />
+    <link rel="preload" as="image" href="images/pangong-hero.webp" imagesrcset="images/pangong-hero-640.webp 640w, images/pangong-hero-800.webp 800w, images/pangong-hero.webp 1024w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css?v=20261223f" />
     <script type="application/ld+json" id="seo-ld">
       {
         "@context": "https://schema.org",
@@ -213,7 +228,7 @@
           <img
             class="hero-photo"
             src="images/pangong-hero.webp"
-            srcset="images/pangong-hero-640.webp 640w, images/pangong-hero.webp 1024w"
+            srcset="images/pangong-hero-640.webp 640w, images/pangong-hero-800.webp 800w, images/pangong-hero.webp 1024w"
             sizes="100vw"
             alt="Pangong Lake, a stone wall along the grassy shore, turquoise water, and pale mountains under a clear blue sky"
             data-alt-en="Pangong Lake, a stone wall along the grassy shore, turquoise water, and pale mountains under a clear blue sky"
@@ -1049,8 +1064,8 @@
       <span class="th">ขึ้นบน</span>
     </a>
 
-    <script src="seo.js?v=20261223d"></script>
-    <script src="planner.js?v=20261223d"></script>
-    <script src="main.js?v=20261223d"></script>
+    <script src="seo.js?v=20261223f"></script>
+    <script src="planner.js?v=20261223f"></script>
+    <script src="main.js?v=20261223f"></script>
   </body>
 </html>

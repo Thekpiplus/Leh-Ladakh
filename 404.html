@@ -18,7 +18,22 @@
       } catch (e) {}
       gtag('js', new Date());
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBLS9W99"></script>
+    <script>
+      (function () {
+        var started = false;
+        var kinds = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'];
+        function start() {
+          if (started) return;
+          started = true;
+          kinds.forEach(function (kind) { window.removeEventListener(kind, start, true); });
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NBLS9W99';
+          document.head.appendChild(tag);
+        }
+        kinds.forEach(function (kind) { window.addEventListener(kind, start, { capture: true, passive: true }); });
+      })();
+    </script>
     <title data-title-en="Page not found — Leh Spirit" data-title-th="ไม่พบหน้านี้ — Leh Spirit">Page not found — Leh Spirit</title>
     <meta
       name="description"
@@ -42,7 +57,7 @@
       media="print"
       onload="this.media='all'"
     />
-    <link rel="stylesheet" href="/styles.css?v=20261223d" />
+    <link rel="stylesheet" href="/styles.css?v=20261223f" />
   </head>
   <body class="page-inner" data-page="missing">
     <a class="skip" href="#content">Skip to content</a>
@@ -107,7 +122,7 @@
         <p class="footer-meta">© <span id="year">2026</span> Leh Spirit · <a href="/privacy.html"><span class="en">Privacy</span><span class="th">ความเป็นส่วนตัว</span></a></p>
       </div>
     </footer>
-    <script src="/seo.js?v=20261223d"></script>
-    <script src="/stories/story.js?v=20261223d"></script>
+    <script src="/seo.js?v=20261223f"></script>
+    <script src="/stories/story.js?v=20261223f"></script>
   </body>
 </html>

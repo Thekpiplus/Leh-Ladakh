@@ -761,7 +761,6 @@ html:lang(th) .route-line {
   padding: clamp(3.2rem, 7vw, 5.5rem) 0;
   scroll-margin-top: calc(var(--flag-h) + var(--header-h));
 }
-
 .section-alt {
   background: var(--bone-deep);
 }
