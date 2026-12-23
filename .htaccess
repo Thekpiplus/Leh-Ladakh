@@ -33,3 +33,10 @@ RedirectMatch 404 ^/\.github(/|$)
   ExpiresByType application/xml "access plus 1 day"
   ExpiresByType text/xml "access plus 1 day"
 </IfModule>
+
+# Browsers always revalidate pages; the CDN edge may keep them for five minutes.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, s-maxage=300"
+  </FilesMatch>
+</IfModule>
