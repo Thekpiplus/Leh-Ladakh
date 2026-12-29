@@ -1,9 +1,10 @@
-// Builds the Thai pages under th/ from the bilingual English pages at the root.
-// Edit the root pages and run: node .github/scripts/build-thai.cjs
+// Builds the published pages from the bilingual sources in src/.
+// Edit src/ and run: node .github/scripts/build-thai.cjs
 // The Pages workflow runs the same script on every push to main.
 //
-// For each root page that carries data-title-th it keeps the hreflang links and
-// the EN / ไทย switch in step, writes th/<same path>, and refreshes sitemap.xml.
+// For each src page that carries data-title-th it writes an English-only page
+// at the matching root path, a Thai page under th/, keeps the hreflang links
+// and the EN / ไทย switch in step, and refreshes sitemap.xml.
 
 const fs = require("fs");
 const path = require("path");
@@ -78,10 +79,40 @@ function spans(html) {
   return found;
 }
 
-const pages = walk("")
-  .filter((f) => f !== "404.html" && /data-title-th="/.test(read(path.join(root, f))))
+const pages = walk("src")
+  .map((f) => f.slice(4))
+  .filter((f) => /data-title-th="/.test(read(path.join(root, "src", f))))
   .sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : 0));
 const pagePaths = new Set(pages.map(urlPath));
+
+// Keeps the spans of `keep` and drops the spans of the other language.
+function stripOther(html, keep) {
+  const all = spans(html);
+  let body = "";
+  let at = 0;
+  for (const s of all) {
+    if (s.lang === keep) continue;
+    let from = s.from;
+    while (from > at && /\s/.test(html[from - 1])) from--;
+    const keepGap = /\S/.test(html[s.to] || " ") && !/<(?![/])[^<>]*>$/.test(html.slice(Math.max(0, from - 200), from));
+    body += html.slice(at, keepGap ? s.from : from);
+    at = s.to;
+  }
+  return body + html.slice(at);
+}
+
+const TRANSLATION_ATTRS = [
+  "data-en",
+  "data-th",
+  "data-alt-en",
+  "data-alt-th",
+  "data-ph-en",
+  "data-ph-th",
+  "data-label-en",
+  "data-label-th",
+  "data-title-en",
+  "data-title-th",
+];
 
 function switcher(lang, p) {
   const link = (code, href, text) =>
@@ -137,18 +168,7 @@ function buildThai(html, file) {
   });
   const tr = (text) => dict.get(text) || text;
 
-  let body = "";
-  let at = 0;
-  for (const s of all) {
-    if (s.lang !== "en") continue;
-    let from = s.from;
-    while (from > at && /\s/.test(html[from - 1])) from--;
-    // One run of whitespace between neighbours is enough.
-    const keepGap = /\S/.test(html[s.to] || " ") && !/<(?![/])[^<>]*>$/.test(html.slice(Math.max(0, from - 200), from));
-    body += html.slice(at, keepGap ? s.from : from);
-    at = s.to;
-  }
-  body += html.slice(at);
+  let body = stripOther(html, "th");
 
   const h1 = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   const headline = h1 ? plain(h1[1]) : decode(titleTh);
@@ -204,7 +224,7 @@ function buildThai(html, file) {
 
   body = body.replace(/<title[^>]*>[\s\S]*?<\/title>/, () => `<title>${titleTh}</title>`);
   body = body.replace('<html lang="en" data-lang="en">', '<html lang="th" data-lang="th">');
-  body = body.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by .github/scripts/build-thai.cjs. Edit the matching page outside th/ instead. -->");
+  body = body.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by .github/scripts/build-thai.cjs. Edit the matching page in src/ instead. -->");
 
   body = body.replace(TAG, (tag) => {
     let t = tag;
@@ -246,6 +266,33 @@ function buildThai(html, file) {
   return switcher("th", p)(body);
 }
 
+function buildEnglish(html, file) {
+  const titleTag = html.match(/<title[^>]*>/)[0];
+  const titleEn = attr(titleTag, "data-title-en") || plain(html.match(/<title[^>]*>([\s\S]*?)<\/title>/)[1]);
+  let body = stripOther(html, "en").replace(/\n?[ \t]*<!--[\s\S]*?-->/g, "");
+
+  // <p data-th-h1> becomes a small lead line inside the following <h1>.
+  body = body.replace(/<p class="([^"]*)" data-th-h1>([\s\S]*?)<\/p>\s*<h1>(\s*)/, '<h1 class="has-lead"><span class="$1 h1-lead">$2</span> ');
+  body = body.replace(/<title[^>]*>[\s\S]*?<\/title>/, () => `<title>${titleEn}</title>`);
+  body = body.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by .github/scripts/build-thai.cjs. Edit the matching page in src/ instead. -->");
+
+  body = body.replace(TAG, (tag) => {
+    let t = tag;
+    const swap = (target, from) => {
+      const v = attr(t, from);
+      if (v !== null) t = setAttr(t, target, v);
+    };
+    swap("content", "data-en");
+    swap("alt", "data-alt-en");
+    swap("placeholder", "data-ph-en");
+    const label = attr(t, "aria-label");
+    if (label !== null && attr(t, "data-label-en")) t = setAttr(t, "aria-label", attr(t, "data-label-en"));
+    for (const name of TRANSLATION_ATTRS) t = dropAttr(t, name);
+    return t;
+  });
+  return switcher("en", urlPath(file))(body);
+}
+
 const sitemapFile = path.join(root, "sitemap.xml");
 const oldMap = read(sitemapFile) || "";
 const dates = new Map([...oldMap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
@@ -255,14 +302,18 @@ const order = [...new Set([...dates.keys(), ...pages.map((f) => ORIGIN + urlPath
 
 const listed = new Map();
 for (const file of pages) {
-  const en = pairEnglish(read(path.join(root, file)), file);
-  write(path.join(root, file), en);
+  const source = pairEnglish(read(path.join(root, "src", file)), file);
+  write(path.join(root, "src", file), source);
+  const published = path.join(root, file);
+  const en = buildEnglish(source, file);
+  const enChanged = content(read(published)) !== content(en);
+  write(published, en);
   const out = path.join(root, "th", file);
-  const th = buildThai(en, file);
+  const th = buildThai(source, file);
   const changed = content(read(out)) !== content(th);
   write(out, th);
   const url = ORIGIN + urlPath(file);
-  listed.set(url, dates.get(url) || today);
+  listed.set(url, enChanged || !dates.has(url) ? today : dates.get(url));
   const thUrl = `${ORIGIN}/th${urlPath(file)}`;
   listed.set(thUrl, changed || !dates.has(thUrl) ? today : dates.get(thUrl));
 }
@@ -276,8 +327,32 @@ for (const file of walk("th")) {
   }
 }
 
+const pairOf = (url) => {
+  const pathName = url.slice(ORIGIN.length) || "/";
+  const thai = pathName === "/th/" || pathName.startsWith("/th/");
+  const bare = thai ? (pathName === "/th/" ? "/" : pathName.slice(3)) : pathName;
+  return {
+    en: ORIGIN + bare,
+    th: bare === "/" ? `${ORIGIN}/th/` : `${ORIGIN}/th${bare}`,
+  };
+};
 const entries = order
   .filter((u) => listed.has(u))
-  .map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${listed.get(u)}</lastmod>\n  </url>\n`)
+  .map((u) => {
+    const pair = pairOf(u);
+    return [
+      "  <url>",
+      `    <loc>${u}</loc>`,
+      `    <lastmod>${listed.get(u)}</lastmod>`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${pair.en}" />`,
+      `    <xhtml:link rel="alternate" hreflang="th" href="${pair.th}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${pair.en}" />`,
+      "  </url>",
+      "",
+    ].join("\n");
+  })
   .join("");
-write(sitemapFile, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}</urlset>\n`);
+write(
+  sitemapFile,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}</urlset>\n`
+);

@@ -4,6 +4,7 @@ ErrorDocument 404 /404.html
 AddType image/webp .webp
 
 RedirectMatch 404 ^/\.github(/|$)
+RedirectMatch 404 ^/src(/|$)
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -13,6 +14,8 @@ RedirectMatch 404 ^/\.github(/|$)
   RewriteRule ^index\.html$ https://lehspirit.com/ [R=301,L]
   RewriteCond %{THE_REQUEST} \s/th/index\.html[\s?] [NC]
   RewriteRule ^th/index\.html$ https://lehspirit.com/th/ [R=301,L]
+  RewriteRule ^stories/?$ https://lehspirit.com/#stories [R=301,L,NE]
+  RewriteRule ^th/stories/?$ https://lehspirit.com/th/#stories [R=301,L,NE]
 </IfModule>
 
 <IfModule mod_deflate.c>
