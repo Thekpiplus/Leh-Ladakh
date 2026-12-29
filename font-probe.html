@@ -5,14 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>font probe</title>
-    <link rel="preload" href="/fonts/taviraj-italic-400-thai.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/taviraj-italic-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/taviraj-400-thai.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/taviraj-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261229f" />
     <style>
-      @font-face { font-family: "Probe Italic"; font-style: italic; src: local("Noto Serif Thai"); }
-      @font-face { font-family: "Probe Normal"; font-style: normal; src: local("Noto Serif Thai"); }
       body { margin: 0; background: #fff; color: #111; }
       #out { margin: 0; padding: 8px; white-space: pre-wrap; font: 16px/1.35 monospace; }
     </style>
@@ -21,30 +14,42 @@
     <pre id="out">running</pre>
     <script>
       const deck = "Leh Spirit คือที่รวบรวมเรื่อง Leh สำหรับผู้คนที่อยู่ที่นั่น และสำหรับคนที่กำลังจะไป";
+      const names = [
+        "Noto Serif Thai",
+        "Noto Serif Thai Regular",
+        "NotoSerifThai-Regular",
+        "Noto Serif Thai Medium",
+        "NotoSerifThai-Medium",
+        "Noto Sans Thai",
+        "Noto Sans Thai Regular",
+        "NotoSansThai-Regular",
+        "Noto Sans Thai Medium",
+        "NotoSansThai-Medium",
+        "Noto Serif",
+        "Noto Sans",
+        "FreeSerif",
+        "FreeSans",
+        "Liberation Sans",
+        "Liberation Serif"
+      ];
+      const style = document.createElement("style");
+      style.textContent = names.map((name, i) => '@font-face{font-family:"L' + i + '";src:local("' + name + '");}').join("");
+      document.head.appendChild(style);
       function width(font) {
         const ctx = document.createElement("canvas").getContext("2d");
         ctx.font = font;
         return Math.round(ctx.measureText(deck).width);
       }
       (async () => {
-        await document.fonts.load('italic 400 30.4px Taviraj');
-        await document.fonts.load('400 30.4px Taviraj');
-        await document.fonts.load('italic 400 30.4px "Noto Serif Thai"');
-        await document.fonts.load('400 30.4px "Noto Serif Thai"');
         await document.fonts.ready;
         const lines = [
-          "serifI " + width("italic 30.4px serif"),
           "serifN " + width("400 30.4px serif"),
-          "stackI " + width('italic 30.4px "Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", serif'),
-          "faceI " + width('italic 30.4px "Taviraj Fallback Noto"'),
-          "faceN " + width('400 30.4px "Taviraj Fallback Noto"'),
-          "probeItalic " + width('italic 30.4px "Probe Italic"'),
-          "probeNormalI " + width('italic 30.4px "Probe Normal"'),
-          "notoI " + width('italic 30.4px "Noto Serif Thai"'),
           "notoN " + width('400 30.4px "Noto Serif Thai"'),
-          "tavirajI " + width("italic 30.4px Taviraj"),
-          "tavirajN " + width("400 30.4px Taviraj")
+          "sansN " + width('400 30.4px "Noto Sans Thai"')
         ];
+        names.forEach((name, i) => {
+          lines.push(i + " " + width('400 30.4px "L' + i + '"') + " " + name);
+        });
         document.getElementById("out").textContent = lines.join("\n");
         document.title = lines.join(" | ");
       })();
