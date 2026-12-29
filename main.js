@@ -39,8 +39,7 @@ const seasonLines = [
 const seasonLine = document.querySelector("#season-line");
 if (seasonLine) {
   const line = seasonLines[new Date().getMonth()];
-  seasonLine.querySelector(".en").textContent = line.en;
-  seasonLine.querySelector(".th").textContent = line.th;
+  seasonLine.textContent = document.documentElement.dataset.lang === "th" ? line.th : line.en;
 }
 
 const nowMonth = document.querySelector(`[data-month="${new Date().getMonth()}"]`);
@@ -57,8 +56,7 @@ const setMenu = (open) => {
   header.classList.toggle("is-open", open);
   toggle.setAttribute("aria-expanded", String(open));
   const menuLabel = toggle.querySelector(".nav-toggle-label");
-  menuLabel.querySelector(".en").textContent = open ? "Close" : "Menu";
-  menuLabel.querySelector(".th").textContent = open ? "ปิด" : "เมนู";
+  menuLabel.textContent = open ? pick("Close", "ปิด") : pick("Menu", "เมนู");
   document.body.style.overflow = open ? "hidden" : "";
 };
 
@@ -336,39 +334,10 @@ copyDays.addEventListener("click", () => {
 form.addEventListener("input", render);
 form.addEventListener("submit", (event) => event.preventDefault());
 
-const setLang = (lang) => {
-  const next = lang === "th" ? "th" : "en";
-  document.documentElement.dataset.lang = next;
-  document.documentElement.lang = next;
-  document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === next));
-  });
-  const note = document.querySelector("#note");
-  if (note && note.dataset.phEn) {
-    note.placeholder = next === "th" ? note.dataset.phTh : note.dataset.phEn;
-  }
-  try {
-    localStorage.setItem("leh-lang", next);
-  } catch (err) {
-    /* keep the choice for this visit */
-  }
-  render();
-  if (window.LehSeo) window.LehSeo.apply();
-};
-
-document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
-});
-
-try {
-  const saved = localStorage.getItem("leh-lang");
-  if (saved === "en" || saved === "th") setLang(saved);
-} catch (err) {
-  /* start in English */
-}
-
 applyQuery();
+if (window.LehSeo) window.LehSeo.restoreFields();
 render();
+if (window.LehSeo) window.addEventListener("load", window.LehSeo.restorePlace, { once: true });
 
 const clearErrors = () => {
   ["name", "phone", "email", "arrival-date", "departure-date", "guests"].forEach((id) => {

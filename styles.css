@@ -485,6 +485,15 @@ html:lang(th) .hero h1 {
   max-width: min(14em, 100%);
 }
 
+.hero h1.has-lead {
+  margin-top: 0;
+}
+
+.h1-lead {
+  display: block;
+  margin-bottom: 2rem;
+}
+
 h1 em,
 h2 em,
 .story h1 em,
@@ -717,10 +726,16 @@ html:lang(th) :is(.nav-toggle, .alt-label, .scale) {
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   padding: 0.35rem 0.55rem;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.lang-btn[aria-pressed="true"] {
+a.lang-btn:focus-visible {
+  outline-offset: -3px;
+}
+
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current="true"] {
   background: var(--indigo);
   color: var(--cream);
 }

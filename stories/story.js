@@ -1,30 +1,30 @@
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+const isThai = () => document.documentElement.dataset.lang === "th";
+
+// The 404 page serves both languages and switches in place.
+const switchers = document.querySelectorAll("button[data-set-lang]");
+
 const setLang = (lang) => {
   const next = lang === "th" ? "th" : "en";
+  const prefix = next === "th" ? "/th" : "";
   document.documentElement.dataset.lang = next;
   document.documentElement.lang = next;
-  document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+  switchers.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.setLang === next));
   });
-  try {
-    localStorage.setItem("leh-lang", next);
-  } catch (err) {
-    /* keep the choice for this visit */
-  }
+  const title = document.querySelector("title");
+  document.title = next === "th" ? title.dataset.titleTh : title.dataset.titleEn;
+  document.querySelectorAll('a[href^="/"]').forEach((link) => {
+    link.setAttribute("href", prefix + link.getAttribute("href").replace(/^\/th(?=\/)/, ""));
+  });
   if (window.LehSeo) window.LehSeo.apply();
 };
 
-document.querySelectorAll("[data-set-lang]").forEach((btn) => {
-  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
-});
-
-try {
-  const saved = localStorage.getItem("leh-lang");
-  if (saved === "en" || saved === "th") setLang(saved);
-} catch (err) {
-  /* start in English */
+if (switchers.length) {
+  switchers.forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.setLang)));
+  if (isThai()) setLang("th");
 }
 
 const toggle = document.querySelector(".nav-toggle");
@@ -36,8 +36,7 @@ if (toggle && nav) {
     document.querySelector(".site-header").classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     const menuLabel = toggle.querySelector(".nav-toggle-label");
-    menuLabel.querySelector(".en").textContent = open ? "Close" : "Menu";
-    menuLabel.querySelector(".th").textContent = open ? "ปิด" : "เมนู";
+    menuLabel.textContent = isThai() ? (open ? "ปิด" : "เมนู") : open ? "Close" : "Menu";
     document.body.style.overflow = open ? "hidden" : "";
   };
 

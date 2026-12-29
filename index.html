@@ -34,25 +34,25 @@
         kinds.forEach(function (kind) { window.addEventListener(kind, start, { capture: true, passive: true }); });
       })();
     </script>
-    <title data-title-en="Leh Spirit — Leh and Ladakh, the road outside, the journey inside" data-title-th="Leh Spirit — Leh และลาดักข์ ถนนอยู่ข้างนอก การเดินทางอยู่ข้างใน">Leh Spirit — Leh and Ladakh, the road outside, the journey inside</title>
+    <title data-title-en="Leh Spirit — Leh and Ladakh, the road outside, the journey inside" data-title-th="เที่ยวเลห์ ลาดักห์ 8 วัน แบบช้า ๆ กับคนท้องถิ่น — Leh Spirit">Leh Spirit — Leh and Ladakh, the road outside, the journey inside</title>
     <meta
       name="description"
       content="A slow guide to Leh and Ladakh: eight days through Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck, our friends in Leh."
       data-en="A slow guide to Leh and Ladakh: eight days through Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck, our friends in Leh."
-      data-th="คู่มือ Leh และลาดักข์แบบช้า ๆ แปดวันผ่าน Lamayuru วัดริมสินธุ Pangong และ Nubra กับทาชิและเต็งเกเล็ก เพื่อนของเราที่ Leh"
+      data-th="คู่มือเที่ยวเลห์ ลาดักห์ (Leh Ladakh) แบบช้า ๆ 8 วัน ผ่านลามายูรู วัดริมสินธุ ทะเลสาบปางอง และหุบเขานูบรา กับทาชิและเต็งเกเล็ก เพื่อนคนท้องถิ่นของเรา"
     />
     <meta
       name="keywords"
       content="Leh Ladakh, understand Ladakh, Pangong Lake, Nubra Valley, Lamayuru, Indus monasteries, slow travel Ladakh"
       data-en="Leh Ladakh, understand Ladakh, Pangong Lake, Nubra Valley, Lamayuru, Indus monasteries, slow travel Ladakh"
-      data-th="Leh ลาดักข์, เข้าใจลาดักข์, ทะเลสาบ Pangong, หุบเขา Nubra, Lamayuru, วัดริมสินธุ, ท่องเที่ยวช้า"
+      data-th="เลห์ ลาดักห์, เที่ยวเลห์ ลาดักห์, เข้าใจลาดักข์, ทะเลสาบ Pangong, หุบเขา Nubra, Lamayuru, วัดริมสินธุ, ท่องเที่ยวช้า"
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Leh Spirit" />
     <meta name="theme-color" content="#2F4858" />
     <link rel="canonical" href="https://lehspirit.com/" />
     <link rel="alternate" hreflang="en" href="https://lehspirit.com/" />
-    <link rel="alternate" hreflang="th" href="https://lehspirit.com/" />
+    <link rel="alternate" hreflang="th" href="https://lehspirit.com/th/" />
     <link rel="alternate" hreflang="x-default" href="https://lehspirit.com/" />
     <meta property="og:site_name" content="Leh Spirit" />
     <meta property="og:type" content="website" />
@@ -84,7 +84,7 @@
     <link rel="stylesheet" data-font-href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500&family=Noto+Serif+Thai:wght@300;400;500&family=Taviraj:ital,wght@0,400;0,500;1,400&display=swap" />
     <link rel="stylesheet" data-font-href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@500&text=%E0%BD%87%E0%BD%B4%E0%BC%8B%E0%BD%A3%E0%BD%BA%E0%BC%8D&display=swap" />
     <link rel="preload" as="image" href="images/pangong-hero.webp" imagesrcset="images/pangong-hero-640.webp 640w, images/pangong-hero-800.webp 800w, images/pangong-hero.webp 1024w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261224b" />
+    <link rel="stylesheet" href="styles.css?v=20261229a" />
     <script type="application/ld+json" id="seo-ld">
       {
         "@context": "https://schema.org",
@@ -215,8 +215,8 @@
           <a class="nav-ask" href="#ask"><span class="en">Begin</span><span class="th">เริ่มต้น</span></a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="th">ไทย</button>
+          <a class="lang-btn" href="/" hreflang="en" lang="en" data-set-lang="en" aria-current="true">EN</a>
+          <a class="lang-btn" href="/th/" hreflang="th" lang="th" data-set-lang="th">ไทย</a>
         </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle-lines" aria-hidden="true"></span>
@@ -243,7 +243,7 @@
           <div class="hero-shade" aria-hidden="true"></div>
         </div>
         <div class="wrap hero-grid">
-          <p class="eyebrow"><span class="tibetan">ཇུ་ལེ།</span> · Leh</p>
+          <p class="eyebrow" data-th-h1><span class="tibetan">ཇུ་ལེ།</span> · <span class="en">Leh</span><span class="th">เที่ยวเลห์ ลาดักห์</span></p>
           <!-- Verify with native Ladakhi speaker -->
           <h1>
             <span class="en">The road outside.<br /><em>The journey inside.</em></span>
@@ -294,7 +294,7 @@
             </p>
             <p>
               <span class="en">This website is a collection of what we have seen, learned and experienced along the way. It is here to help you understand Leh and Ladakh before you go. The places worth seeing. The roads between them. Where you might stay. The little things you notice. The things that surprise you. And the things that are difficult to explain until you have been there yourself.</span>
-              <span class="th">เว็บนี้รวบรวมสิ่งที่เราเห็น เรียนรู้ และได้สัมผัสระหว่างทาง เพื่อให้คุณเข้าใจ Leh และลาดักข์ก่อนจะไป สถานที่ที่ควรเห็น ถนนที่เชื่อมระหว่างนั้น ที่ที่อาจพัก สิ่งเล็ก ๆ ที่คุณสังเกตเห็น สิ่งที่ทำให้ประหลาดใจ และสิ่งที่อธิบายได้ยากจนกว่าจะได้ไปด้วยตัวเอง</span>
+              <span class="th">เว็บนี้รวบรวมสิ่งที่เราเห็น เรียนรู้ และได้สัมผัสระหว่างทาง เพื่อให้คุณเข้าใจเลห์ ลาดักห์ (Ladakh) ก่อนจะไป สถานที่ที่ควรเห็น ถนนที่เชื่อมระหว่างนั้น ที่ที่อาจพัก สิ่งเล็ก ๆ ที่คุณสังเกตเห็น สิ่งที่ทำให้ประหลาดใจ และสิ่งที่อธิบายได้ยากจนกว่าจะได้ไปด้วยตัวเอง</span>
             </p>
             <p>
               <span class="en">We hope that, somewhere along the way, it also helps the people who call this place home.</span>
@@ -885,7 +885,7 @@
               </details>
             </div>
           </div>
-          <div class="months" id="season" aria-label="Usual weather in Leh">
+          <div class="months" id="season" aria-label="Usual weather in Leh" data-label-th="อากาศตามปกติที่ Leh">
             <p class="label"><span class="en">Usual weather in Leh</span><span class="th">อากาศตามปกติที่ Leh</span></p>
             <article class="month" data-month="0">
               <h3><span class="en">January</span><span class="th">มกราคม</span></h3>
@@ -994,7 +994,7 @@
                   <p class="field-error" id="phone-error"></p>
                 </div>
                 <div class="field">
-                  <label for="email">Email</label>
+                  <label for="email"><span class="en">Email</span><span class="th">อีเมล</span></label>
                   <input id="email" name="email" type="email" autocomplete="email" />
                   <p class="field-error" id="email-error"></p>
                 </div>
@@ -1067,8 +1067,8 @@
       <span class="th">ขึ้นบน</span>
     </a>
 
-    <script src="seo.js?v=20261224b" defer fetchpriority="low"></script>
-    <script src="planner.js?v=20261224b" defer fetchpriority="low"></script>
-    <script src="main.js?v=20261224b" defer fetchpriority="low"></script>
+    <script src="seo.js?v=20261229a" defer fetchpriority="low"></script>
+    <script src="planner.js?v=20261229a" defer fetchpriority="low"></script>
+    <script src="main.js?v=20261229a" defer fetchpriority="low"></script>
   </body>
 </html>

@@ -1,47 +1,85 @@
-/* Updates titles and social tags when the language changes.
-   Page copy, links, and structured data live in the HTML. */
+/* Language switch, cookie consent, contact tracking, and floating buttons.
+   English pages live at the root and Thai pages under /th/. */
 
 (function () {
   const isThai = () => document.documentElement.dataset.lang === "th";
 
-  const setContent = (selector, value) => {
-    const node = document.head.querySelector(selector);
-    if (node && value) node.setAttribute("content", value);
+  try {
+    localStorage.removeItem("leh-lang");
+  } catch (err) {
+    /* storage is off */
+  }
+
+  // Carries the reader's place and form entries across a language switch.
+  const CARRY_KEY = "leh-carry";
+  let carried = null;
+  try {
+    carried = JSON.parse(sessionStorage.getItem(CARRY_KEY) || "null");
+    sessionStorage.removeItem(CARRY_KEY);
+    if (carried && carried.to !== location.pathname) carried = null;
+  } catch (err) {
+    carried = null;
+  }
+
+  const readFields = () =>
+    [...document.querySelectorAll("main form input, main form textarea")].map((field) =>
+      field.type === "radio" || field.type === "checkbox" ? field.checked : field.value
+    );
+
+  const restoreFields = () => {
+    if (!carried || !carried.fields.length) return;
+    const fields = [...document.querySelectorAll("main form input, main form textarea")];
+    if (fields.length !== carried.fields.length) return;
+    fields.forEach((field, i) => {
+      if (field.type === "radio" || field.type === "checkbox") field.checked = carried.fields[i];
+      else field.value = carried.fields[i];
+    });
+  };
+
+  const sectionsNow = () => [...document.querySelectorAll("main section[id]")];
+
+  const placeNow = () => {
+    if (window.scrollY < 1) return null;
+    const section = sectionsNow().filter((s) => s.getBoundingClientRect().top <= window.innerHeight / 3).pop();
+    if (!section) return null;
+    const box = section.getBoundingClientRect();
+    return { id: section.id, share: -box.top / box.height };
+  };
+
+  const restorePlace = () => {
+    const place = carried && carried.place;
+    const section = place && document.getElementById(place.id);
+    if (!section) return;
+    const box = section.getBoundingClientRect();
+    window.scrollTo({ top: Math.max(0, window.scrollY + box.top + box.height * place.share), behavior: "instant" });
+  };
+
+  const watchSwitch = () => {
+    document.querySelectorAll("a[data-set-lang]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (link.hasAttribute("aria-current")) {
+          event.preventDefault();
+          return;
+        }
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        try {
+          const to = new URL(link.href).pathname;
+          sessionStorage.setItem(CARRY_KEY, JSON.stringify({ to, place: placeNow(), fields: readFields() }));
+        } catch (err) {
+          /* the other language opens at the top */
+        }
+      });
+    });
   };
 
   const apply = () => {
-    const title = document.querySelector("title");
-    if (title && title.dataset.titleEn) {
-      document.title = isThai() ? title.dataset.titleTh : title.dataset.titleEn;
-    }
-
-    const description = document.querySelector('meta[name="description"]');
-    if (description && description.dataset.en) {
-      const text = isThai() ? description.dataset.th : description.dataset.en;
-      description.setAttribute("content", text);
-      setContent('meta[property="og:description"]', text);
-      setContent('meta[name="twitter:description"]', text);
-    }
-
-    const keywords = document.querySelector('meta[name="keywords"]');
-    if (keywords && keywords.dataset.en) {
-      keywords.setAttribute("content", isThai() ? keywords.dataset.th : keywords.dataset.en);
-    }
-
-    document.querySelectorAll("img[data-alt-en]").forEach((img) => {
-      img.alt = isThai() ? img.dataset.altTh : img.dataset.altEn;
-    });
-
     document.querySelectorAll("[data-label-en]").forEach((node) => {
       node.setAttribute("aria-label", isThai() ? node.dataset.labelTh : node.dataset.labelEn);
     });
 
     const cta = document.querySelector(".cta-float");
     if (cta) cta.href = ctaHref();
-
-    setContent('meta[property="og:title"]', document.title);
-    setContent('meta[name="twitter:title"]', document.title);
-    setContent('meta[property="og:locale"]', isThai() ? "th_TH" : "en_US");
+    document.querySelectorAll(".notice-bar a").forEach((a) => (a.href = isThai() ? "/th/privacy.html" : "/privacy.html"));
   };
 
   const watchTop = () => {
@@ -158,6 +196,10 @@
       <button type="button" class="notice-close" data-label-en="Close" data-label-th="ปิด"><span aria-hidden="true">×</span></button>`;
     const close = bar.querySelector(".notice-close");
     close.setAttribute("aria-label", isThai() ? close.dataset.labelTh : close.dataset.labelEn);
+    if (isThai()) {
+      bar.setAttribute("aria-label", "คุกกี้");
+      bar.querySelectorAll("a").forEach((a) => (a.href = "/th/privacy.html"));
+    }
     bar.querySelector(".notice-ok").addEventListener("click", () => {
       setConsent("granted");
       bar.remove();
@@ -183,9 +225,10 @@
     });
   };
 
-  window.LehSeo = { apply };
+  window.LehSeo = { apply, restoreFields, restorePlace };
   const start = () => {
     apply();
+    watchSwitch();
     watchTop();
     showCta();
     const loaded = new Promise((done) => {
