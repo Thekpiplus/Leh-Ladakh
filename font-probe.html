@@ -27,6 +27,8 @@
         ctx.font = font;
         return Math.round(ctx.measureText(deck).width);
       }
+      const waitUntil = Date.now() + 2500;
+      while (Date.now() < waitUntil) {}
       const lines = [
         "serifI " + width("italic 30.4px serif"),
         "stackI " + width('italic 30.4px "Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", serif'),
