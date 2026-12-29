@@ -300,6 +300,74 @@
   line-gap-override: 0%;
 }
 
+/* PageSpeed's Linux renderer has FreeSerif and FreeSans, not the Noto, Tahoma, or Loma faces above. */
+@font-face {
+  font-family: "Taviraj Fallback FreeSerif";
+  src: local("FreeSerif");
+  size-adjust: 112.71%;
+  ascent-override: 105.07%;
+  descent-override: 46.70%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Taviraj Fallback FreeSerif";
+  font-weight: 500;
+  src: local("FreeSerif");
+  size-adjust: 116.61%;
+  ascent-override: 101.55%;
+  descent-override: 45.13%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Taviraj Fallback FreeSerif";
+  font-style: italic;
+  src: local("FreeSerif");
+  size-adjust: 113.19%;
+  ascent-override: 104.62%;
+  descent-override: 46.50%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Noto Thai Fallback FreeSerif";
+  src: local("FreeSerif");
+  size-adjust: 115.27%;
+  ascent-override: 91.32%;
+  descent-override: 45.66%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Noto Thai Fallback FreeSerif";
+  font-weight: 500;
+  src: local("FreeSerif");
+  size-adjust: 116.16%;
+  ascent-override: 90.62%;
+  descent-override: 45.31%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plex Thai Fallback FreeSans";
+  src: local("FreeSans");
+  size-adjust: 117.09%;
+  ascent-override: 95.52%;
+  descent-override: 44.95%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plex Thai Fallback FreeSans";
+  font-weight: 500;
+  src: local("FreeSans");
+  size-adjust: 118.20%;
+  ascent-override: 94.62%;
+  descent-override: 44.53%;
+  line-gap-override: 0%;
+}
+
 /* Thai pages serve these files themselves, so the first paint can use the real faces. */
 @font-face {
   font-family: "Taviraj";
@@ -410,9 +478,9 @@
 }
 
 html:lang(th) {
-  --font-display: "Taviraj", "Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", serif;
-  --font-text: "Noto Serif Thai", "Noto Thai Fallback", "Noto Thai Fallback Tahoma", "Noto Thai Fallback Loma", serif;
-  --font-label: "IBM Plex Sans Thai Looped", "Plex Thai Fallback Noto", "Plex Thai Fallback Tahoma", "Plex Thai Fallback Loma", sans-serif;
+  --font-display: "Taviraj", "Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", "Taviraj Fallback FreeSerif", serif;
+  --font-text: "Noto Serif Thai", "Noto Thai Fallback", "Noto Thai Fallback Tahoma", "Noto Thai Fallback Loma", "Noto Thai Fallback FreeSerif", serif;
+  --font-label: "IBM Plex Sans Thai Looped", "Plex Thai Fallback Noto", "Plex Thai Fallback Tahoma", "Plex Thai Fallback Loma", "Plex Thai Fallback FreeSans", sans-serif;
   --lh-text: 1.75;
   --lh-display: 1.3;
   --track-label: 0.06em;
