@@ -19,6 +19,7 @@
         line-height: 1.3;
         font-weight: 400;
         font-style: italic;
+        letter-spacing: -0.005em;
       }
     </style>
   </head>
@@ -55,16 +56,26 @@
       }
       (async () => {
         await document.fonts.load('italic 400 30.4px Taviraj');
+        await document.fonts.load('italic 400 30.4px "Taviraj Fallback Noto"');
+        await document.fonts.load('400 30.4px "Taviraj Fallback Noto"');
         await document.fonts.load('400 18px "Noto Serif Thai"');
         await document.fonts.ready;
         const lines = [];
         lines.push("stack " + box('"Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", serif', "italic", deck));
+        lines.push("face " + box('"Taviraj Fallback Noto", serif', "italic", deck));
         lines.push("taviraj " + box("Taviraj, serif", "italic", deck));
         lines.push("serif " + box("serif", "italic", deck));
-        lines.push("sans " + box("sans-serif", "italic", deck));
         lines.push("stackW " + width('"Taviraj Fallback Noto", "Taviraj Fallback Tahoma", "Taviraj Fallback Loma", serif', deck));
-        lines.push("tavirajW " + width("Taviraj, serif", deck));
+        lines.push("faceW " + width('"Taviraj Fallback Noto"', deck));
+        lines.push("tavirajW " + width("Taviraj", deck));
         lines.push("serifW " + width("serif", deck));
+        const normal = document.createElement("canvas").getContext("2d");
+        normal.font = '400 30.4px "Taviraj Fallback Noto"';
+        lines.push("faceNormal " + Math.round(normal.measureText(deck).width));
+        normal.font = '400 30.4px Taviraj';
+        lines.push("tavirajNormal " + Math.round(normal.measureText(deck).width));
+        normal.font = '400 30.4px serif';
+        lines.push("serifNormal " + Math.round(normal.measureText(deck).width));
         const have = names.filter(present);
         lines.push("have " + (have.join(",") || "none"));
         for (const name of have) {
