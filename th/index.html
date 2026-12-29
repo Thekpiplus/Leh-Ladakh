@@ -51,6 +51,8 @@
     <link rel="alternate" hreflang="en" href="https://lehspirit.com/" />
     <link rel="alternate" hreflang="th" href="https://lehspirit.com/th/" />
     <link rel="alternate" hreflang="x-default" href="https://lehspirit.com/" />
+    <link rel="alternate" type="text/markdown" href="https://lehspirit.com/th/index.md" />
+    <link rel="describedby" href="https://lehspirit.com/llms.txt" />
     <meta property="og:site_name" content="Leh Spirit" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="เที่ยวเลห์ ลาดักห์ 8 วัน แบบช้า ๆ กับคนท้องถิ่น — Leh Spirit" />
@@ -88,13 +90,17 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": [
+              "Organization",
+              "LocalBusiness"
+            ],
             "@id": "https://lehspirit.com/#leh-spirit",
             "name": "Leh Spirit",
             "url": "https://lehspirit.com/",
             "logo": "https://lehspirit.com/apple-touch-icon.png",
             "image": "https://lehspirit.com/images/pangong-hero.webp",
             "description": "คู่มือเที่ยวเลห์ ลาดักห์ (Leh Ladakh) แบบช้า ๆ 8 วัน ผ่านลามายูรู วัดริมสินธุ ทะเลสาบปางอง และหุบเขานูบรา กับทาชิและเต็งเกเล็ก เพื่อนคนท้องถิ่นของเรา",
+            "telephone": "+91-95968-24268",
             "areaServed": "Ladakh",
             "address": {
               "@type": "PostalAddress",
@@ -102,6 +108,11 @@
               "addressRegion": "Ladakh",
               "addressCountry": "IN"
             },
+            "sameAs": [
+              "https://wa.me/919596824268",
+              "https://wa.me/918899114489",
+              "https://wa.me/66826356266"
+            ],
             "contactPoint": [
               {
                 "@type": "ContactPoint",
@@ -149,6 +160,62 @@
                 "item": "https://lehspirit.com/th/"
               }
             ]
+          },
+          {
+            "@type": "TouristTrip",
+            "@id": "https://lehspirit.com/th/#journey-trip",
+            "name": "Eight slow days in Leh and Ladakh",
+            "description": "A sample eight-day journey: Leh, Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck.",
+            "touristType": "Slow travel",
+            "itinerary": {
+              "@type": "ItemList",
+              "numberOfItems": 8,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Arrival and acclimatization in Leh"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Lamayuru and the moonland"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Thiksey, Hemis, and Stakna"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "Chang La and Pangong Lake"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "name": "Pangong to Nubra"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 6,
+                  "name": "A slow day in Nubra"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 7,
+                  "name": "Back to Leh"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 8,
+                  "name": "Farewell from Leh"
+                }
+              ]
+            },
+            "provider": {
+              "@id": "https://lehspirit.com/#leh-spirit"
+            }
           },
           {
             "@type": "FAQPage",
@@ -212,6 +279,17 @@
             ]
           }
         ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://lehspirit.com/#website",
+        "name": "Leh Spirit",
+        "url": "https://lehspirit.com/",
+        "inLanguage": ["en", "th"],
+        "publisher": { "@id": "https://lehspirit.com/#leh-spirit" }
       }
     </script>
   </head>
@@ -951,11 +1029,11 @@
             </ul>
           </div>
 
-          <form id="request" novalidate>
+          <form id="request" novalidate toolname="prepare_journey_request" tooldescription="Prepare a Ladakh journey request for WhatsApp with the traveller name, dates, party size, and a note.">
             <div class="form-fields">
               <div class="field">
                 <label for="name"><span class="th">ชื่อ</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required />
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required toolparamdescription="Traveller name" />
                 <p class="field-error" id="name-error"></p>
               </div>
               <div class="field-row">
@@ -1025,10 +1103,12 @@
               <li><a href="/th/stories/road-signs.html"><span class="th">ป้ายถนนใน Ladakh</span></a></li>
               <li><a href="/th/stories/ladakh-houses.html"><span class="th">บ้านที่ดูยังไม่เสร็จใน Ladakh</span></a></li>
               <li><a href="#answers"><span class="th">คำตอบเรื่องลาดักข์</span></a></li>
+              <li><a href="/th/about.html"><span class="th">เกี่ยวกับ Leh Spirit</span></a></li>
+              <li><a href="/th/contact.html"><span class="th">ติดต่อทาชิ เต็งเกเล็ก หรืออิศรา</span></a></li>
             </ul>
           </nav>
         </div>
-        <p class="footer-meta">© <span id="year">2026</span> Leh Spirit · <a href="/th/privacy.html"><span class="th">ความเป็นส่วนตัว</span></a></p>
+        <p class="footer-meta">© <span id="year">2026</span> Leh Spirit · <a href="/th/about.html"><span class="th">เกี่ยวกับ</span></a> · <a href="/th/contact.html"><span class="th">ติดต่อ</span></a> · <a href="/th/terms.html"><span class="th">ข้อกำหนด</span></a> · <a href="/th/privacy.html"><span class="th">ความเป็นส่วนตัว</span></a></p>
       </div>
     </footer>
 
@@ -1037,8 +1117,24 @@
       <span class="th">ขึ้นบน</span>
     </a>
 
+    <script src="/webmcp.js?v=20261229d" defer fetchpriority="low"></script>
     <script src="/seo.js?v=20261229a" defer fetchpriority="low"></script>
     <script src="/planner.js?v=20261229a" defer fetchpriority="low"></script>
     <script src="/main.js?v=20261229a" defer fetchpriority="low"></script>
+    <script>
+      (function () {
+        var tool = {
+          name: "leh_spirit_home",
+          description: "Confirm that this page is the Leh Spirit guide to Leh and Ladakh.",
+          inputSchema: { type: "object", properties: {} },
+          execute: async function () { return { site: "https://lehspirit.com/", title: document.title }; }
+        };
+        [window.toolManager, document.modelContext, navigator.modelContext].forEach(function (api) {
+          if (api && typeof api.registerTool === "function") {
+            try { api.registerTool(tool); } catch (e) {}
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

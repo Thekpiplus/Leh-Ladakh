@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.lehspirit/guide",
+  "description": "Read-only MCP server for Leh Spirit. It returns contacts, the sample eight-day journey, and the public page list for lehspirit.com.",
+  "serverInfo": {
+    "name": "com.lehspirit/guide",
+    "title": "Leh Spirit",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://lehspirit.com/mcp.php"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  }
+}

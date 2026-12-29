@@ -1,0 +1,26 @@
+# Leh Spirit
+
+> A slow guide to Leh and Ladakh: eight days through Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck, friends in Leh.
+
+Base URL: https://lehspirit.com/
+
+Leh Spirit is a story and a reference for Leh and Ladakh. It is not a tour desk. Tashi (+91 95968 24268) and Tengeleck (+91 88991 14489) drive in Leh. Isara (+66 82 635 6266) answers from Thailand. All three numbers are WhatsApp.
+
+Agents can request a Markdown version of any page with `Accept: text/markdown`, or by opening the `.md` URL beside the HTML page.
+
+## Pages
+
+- [Home](https://lehspirit.com/index.md): The eight-day journey, houses, answers, and how to write to Tashi, Tengeleck, or Isara
+- [About](https://lehspirit.com/about.md): What Leh Spirit is, and who stands behind the road
+- [Contact](https://lehspirit.com/contact.md): Phone and WhatsApp numbers
+- [Terms](https://lehspirit.com/terms.md): How the sample journey, fares, permits, and notes on this site should be read
+- [Privacy](https://lehspirit.com/privacy.md): Cookies, WhatsApp notes, and what the site keeps
+- [Road signs](https://lehspirit.com/stories/road-signs.md): Why Ladakh road signs make people smile
+- [Unfinished houses](https://lehspirit.com/stories/ladakh-houses.md): Why so many houses in Ladakh look unfinished
+- [Thai home](https://lehspirit.com/th/index.md): The same guide in Thai
+
+## Optional
+
+- [Sitemap](https://lehspirit.com/sitemap.xml): Every public HTML page
+- [MCP server card](https://lehspirit.com/.well-known/mcp/server-card.json): Discovery for the Leh Spirit MCP server
+- [MCP endpoint](https://lehspirit.com/mcp.php): Streamable HTTP tools for contacts, the sample journey, and the page list

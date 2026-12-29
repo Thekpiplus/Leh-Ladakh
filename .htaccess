@@ -2,6 +2,10 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 AddType image/webp .webp
+AddType text/markdown .md
+AddType application/json .json
+AddType application/xml .xml
+AddCharset utf-8 .html .md .txt .xml .json .css .js
 
 RedirectMatch 404 ^/\.github(/|$)
 RedirectMatch 404 ^/src(/|$)
@@ -16,10 +20,20 @@ RedirectMatch 404 ^/src(/|$)
   RewriteRule ^th/index\.html$ https://lehspirit.com/th/ [R=301,L]
   RewriteRule ^stories/?$ https://lehspirit.com/#stories [R=301,L,NE]
   RewriteRule ^th/stories/?$ https://lehspirit.com/th/#stories [R=301,L,NE]
+  RewriteRule ^mcp/?$ /mcp.php [L]
+
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L,T=text/markdown]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^th/?$ /th/index.md [L,T=text/markdown]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} ^/(.+)\.html$
+  RewriteCond %{DOCUMENT_ROOT}/%1.md -f
+  RewriteRule ^ /%1.md [L,T=text/markdown]
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml text/plain
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml text/plain text/markdown
 </IfModule>
 
 # CSS and JS links carry ?v=YYYYMMDD; bump it in every page when they change.
@@ -28,6 +42,7 @@ RedirectMatch 404 ^/src(/|$)
   ExpiresActive On
   ExpiresDefault "access plus 1 hour"
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/markdown "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 hour"
   ExpiresByType text/javascript "access plus 1 hour"
   ExpiresByType application/javascript "access plus 1 hour"
@@ -41,7 +56,25 @@ RedirectMatch 404 ^/src(/|$)
 
 # Browsers always revalidate pages; the CDN edge may keep them for five minutes.
 <IfModule mod_headers.c>
+  Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+  Header merge Vary Accept
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, s-maxage=300"
   </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header set Cache-Control "public, max-age=0, s-maxage=300"
+  </FilesMatch>
+  <Files "server-card.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type"
+  </Files>
+  <Files "mcp.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Access-Control-Allow-Headers "Content-Type"
+  </Files>
 </IfModule>

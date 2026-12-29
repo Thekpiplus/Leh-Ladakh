@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.lehspirit/guide",
+  "description": "Read-only MCP server for Leh Spirit. It returns contacts, the sample eight-day journey, and the public page list for lehspirit.com.",
+  "serverInfo": {
+    "name": "com.lehspirit/guide",
+    "title": "Leh Spirit",
+    "version": "1.0.0"
+  },
+  "iconUrl": "https://lehspirit.com/apple-touch-icon.png",
+  "documentationUrl": "https://lehspirit.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://lehspirit.com/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lehspirit.com/mcp.php"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "instructions": "Call tools/list, then tools/call. The tools only read published site information. They do not book a car or send WhatsApp messages.",
+  "tools": [
+    {
+      "name": "get_contacts",
+      "description": "Return the Leh Spirit contact numbers for Tashi, Tengeleck, and Isara.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "get_journey",
+      "description": "Return the sample eight-day Leh and Ladakh journey.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "list_pages",
+      "description": "Return the public pages on lehspirit.com.",
+      "inputSchema": { "type": "object", "properties": {} }
+    }
+  ]
+}

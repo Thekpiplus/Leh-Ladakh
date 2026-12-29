@@ -56,4 +56,46 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/stories/road-signs.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/stories/road-signs.html" />
   </url>
+  <url>
+    <loc>https://lehspirit.com/about.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/about.html" />
+  </url>
+  <url>
+    <loc>https://lehspirit.com/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://lehspirit.com/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/terms.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/terms.html" />
+  </url>
+  <url>
+    <loc>https://lehspirit.com/th/about.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/about.html" />
+  </url>
+  <url>
+    <loc>https://lehspirit.com/th/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://lehspirit.com/th/terms.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lehspirit.com/terms.html" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://lehspirit.com/th/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lehspirit.com/terms.html" />
+  </url>
 </urlset>

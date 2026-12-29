@@ -3,4 +3,6 @@ Allow: /
 Disallow: /404.html
 Disallow: /src/
 
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 Sitemap: https://lehspirit.com/sitemap.xml

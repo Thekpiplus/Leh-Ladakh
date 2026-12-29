@@ -51,6 +51,8 @@
     <link rel="alternate" hreflang="en" href="https://lehspirit.com/" />
     <link rel="alternate" hreflang="th" href="https://lehspirit.com/th/" />
     <link rel="alternate" hreflang="x-default" href="https://lehspirit.com/" />
+    <link rel="alternate" type="text/markdown" href="https://lehspirit.com/index.md" />
+    <link rel="describedby" href="https://lehspirit.com/llms.txt" />
     <meta property="og:site_name" content="Leh Spirit" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Leh and Ladakh in eight slow days — Leh Spirit" />
@@ -88,13 +90,14 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
+            "@type": ["Organization", "LocalBusiness"],
             "@id": "https://lehspirit.com/#leh-spirit",
             "name": "Leh Spirit",
             "url": "https://lehspirit.com/",
             "logo": "https://lehspirit.com/apple-touch-icon.png",
             "image": "https://lehspirit.com/images/pangong-hero.webp",
             "description": "A slow guide to Leh and Ladakh: eight days through Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck, our friends in Leh.",
+            "telephone": "+91-95968-24268",
             "areaServed": "Ladakh",
             "address": {
               "@type": "PostalAddress",
@@ -102,6 +105,11 @@
               "addressRegion": "Ladakh",
               "addressCountry": "IN"
             },
+            "sameAs": [
+              "https://wa.me/919596824268",
+              "https://wa.me/918899114489",
+              "https://wa.me/66826356266"
+            ],
             "contactPoint": [
               { "@type": "ContactPoint", "name": "Tashi", "telephone": "+91-95968-24268", "contactType": "reservations" },
               { "@type": "ContactPoint", "name": "Tengeleck", "telephone": "+91-88991-14489", "contactType": "reservations" },
@@ -124,6 +132,28 @@
             "itemListElement": [
               { "@type": "ListItem", "position": 1, "name": "Leh Spirit", "item": "https://lehspirit.com/" }
             ]
+          },
+          {
+            "@type": "TouristTrip",
+            "@id": "https://lehspirit.com/#journey-trip",
+            "name": "Eight slow days in Leh and Ladakh",
+            "description": "A sample eight-day journey: Leh, Lamayuru, the Indus monasteries, Pangong, and Nubra, with Tashi and Tengeleck.",
+            "touristType": "Slow travel",
+            "itinerary": {
+              "@type": "ItemList",
+              "numberOfItems": 8,
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Arrival and acclimatization in Leh" },
+                { "@type": "ListItem", "position": 2, "name": "Lamayuru and the moonland" },
+                { "@type": "ListItem", "position": 3, "name": "Thiksey, Hemis, and Stakna" },
+                { "@type": "ListItem", "position": 4, "name": "Chang La and Pangong Lake" },
+                { "@type": "ListItem", "position": 5, "name": "Pangong to Nubra" },
+                { "@type": "ListItem", "position": 6, "name": "A slow day in Nubra" },
+                { "@type": "ListItem", "position": 7, "name": "Back to Leh" },
+                { "@type": "ListItem", "position": 8, "name": "Farewell from Leh" }
+              ]
+            },
+            "provider": { "@id": "https://lehspirit.com/#leh-spirit" }
           },
           {
             "@type": "FAQPage",
@@ -187,6 +217,17 @@
             ]
           }
         ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://lehspirit.com/#website",
+        "name": "Leh Spirit",
+        "url": "https://lehspirit.com/",
+        "inLanguage": ["en", "th"],
+        "publisher": { "@id": "https://lehspirit.com/#leh-spirit" }
       }
     </script>
   </head>
@@ -926,11 +967,11 @@
             </ul>
           </div>
 
-          <form id="request" novalidate>
+          <form id="request" novalidate toolname="prepare_journey_request" tooldescription="Prepare a Ladakh journey request for WhatsApp with the traveller name, dates, party size, and a note.">
             <div class="form-fields">
               <div class="field">
                 <label for="name"><span class="en">Name</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required />
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required toolparamdescription="Traveller name" />
                 <p class="field-error" id="name-error"></p>
               </div>
               <div class="field-row">
@@ -1000,10 +1041,12 @@
               <li><a href="stories/road-signs.html"><span class="en">Ladakh road signs</span></a></li>
               <li><a href="stories/ladakh-houses.html"><span class="en">unfinished houses in Ladakh</span></a></li>
               <li><a href="#answers"><span class="en">Ladakh journey answers</span></a></li>
+              <li><a href="/about.html"><span class="en">About Leh Spirit</span></a></li>
+              <li><a href="/contact.html"><span class="en">Contact Tashi, Tengeleck, or Isara</span></a></li>
             </ul>
           </nav>
         </div>
-        <p class="footer-meta">© <span id="year">2026</span> Leh Spirit · <a href="/privacy.html"><span class="en">Privacy</span></a></p>
+        <p class="footer-meta">© <span id="year">2026</span> Leh Spirit · <a href="/about.html"><span class="en">About</span></a> · <a href="/contact.html"><span class="en">Contact</span></a> · <a href="/terms.html"><span class="en">Terms</span></a> · <a href="/privacy.html"><span class="en">Privacy</span></a></p>
       </div>
     </footer>
 
@@ -1012,8 +1055,24 @@
       <span class="en">Top</span>
     </a>
 
+    <script src="webmcp.js?v=20261229d" defer fetchpriority="low"></script>
     <script src="seo.js?v=20261229a" defer fetchpriority="low"></script>
     <script src="planner.js?v=20261229a" defer fetchpriority="low"></script>
     <script src="main.js?v=20261229a" defer fetchpriority="low"></script>
+    <script>
+      (function () {
+        var tool = {
+          name: "leh_spirit_home",
+          description: "Confirm that this page is the Leh Spirit guide to Leh and Ladakh.",
+          inputSchema: { type: "object", properties: {} },
+          execute: async function () { return { site: "https://lehspirit.com/", title: document.title }; }
+        };
+        [window.toolManager, document.modelContext, navigator.modelContext].forEach(function (api) {
+          if (api && typeof api.registerTool === "function") {
+            try { api.registerTool(tool); } catch (e) {}
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

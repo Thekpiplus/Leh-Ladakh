@@ -191,14 +191,17 @@ function buildThai(html, file) {
     .replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)<\/script>/, (_, open, json) => {
       const data = JSON.parse(json);
       for (const node of data["@graph"] || [data]) {
-        if (node["@type"] === "Organization") {
+        const types = [].concat(node["@type"] || []);
+        if (types.includes("Organization") || types.includes("LocalBusiness")) {
           if (node.description) node.description = decode(descTh);
           continue;
         }
         fixNode(node);
-        if (node.name) node.name = decode(titleTh);
-        if (node.description) node.description = decode(descTh);
-        if (node.headline) node.headline = headline;
+        if (types.some((type) => /Page$|Article|WebSite|WebPage/.test(type))) {
+          if (node.name) node.name = decode(titleTh);
+          if (node.description) node.description = decode(descTh);
+          if (node.headline) node.headline = headline;
+        }
         if (node["@type"] === "BreadcrumbList") {
           node.itemListElement.forEach((item, i) => {
             fixNode(item);
@@ -263,6 +266,10 @@ function buildThai(html, file) {
     return t;
   });
   for (const [a, b] of TEXTS) body = body.replace(a, b);
+  body = body.replace(
+    /(<link rel="alternate" type="text\/markdown" href="https:\/\/lehspirit\.com\/)([^"]+)(")/,
+    (_, a, file, z) => a + "th/" + file + z
+  );
   return switcher("th", p)(body);
 }
 
