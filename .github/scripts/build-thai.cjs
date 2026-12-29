@@ -228,6 +228,25 @@ function buildThai(html, file) {
   body = body.replace(/<title[^>]*>[\s\S]*?<\/title>/, () => `<title>${titleTh}</title>`);
   body = body.replace('<html lang="en" data-lang="en">', '<html lang="th" data-lang="th">');
   body = body.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by .github/scripts/build-thai.cjs. Edit the matching page in src/ instead. -->");
+  body = body.replace(
+    /family=IBM\+Plex\+Sans\+Thai\+Looped:wght@400;500&family=Noto\+Serif\+Thai:wght@300;400;500&family=Taviraj:ital,wght@0,400;0,500;1,400&/,
+    ""
+  );
+  body = body.replace(/<link rel="stylesheet" href="[^"]*styles\.css/, (tag) =>
+    [
+      '<link rel="preload" href="/fonts/taviraj-400-thai.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/taviraj-400-latin.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/taviraj-500-thai.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/taviraj-500-latin.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/noto-serif-thai-thai.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/noto-serif-thai-latin.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/plex-thai-looped-400-thai.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/plex-thai-looped-400-latin.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/plex-thai-looped-500-thai.woff2" as="font" type="font/woff2" crossorigin />',
+      '<link rel="preload" href="/fonts/plex-thai-looped-500-latin.woff2" as="font" type="font/woff2" crossorigin />',
+      tag,
+    ].join("\n    ")
+  );
 
   body = body.replace(TAG, (tag) => {
     let t = tag;
