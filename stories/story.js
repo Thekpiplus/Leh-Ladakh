@@ -38,6 +38,10 @@ if (toggle && nav) {
     const menuLabel = toggle.querySelector(".nav-toggle-label");
     menuLabel.textContent = isThai() ? (open ? "ปิด" : "เมนู") : open ? "Close" : "Menu";
     document.body.style.overflow = open ? "hidden" : "";
+    if (window.LehScroll) {
+      if (open) window.LehScroll.lock();
+      else window.LehScroll.unlock();
+    }
   };
 
   toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));

@@ -51,7 +51,9 @@
     const section = place && document.getElementById(place.id);
     if (!section) return;
     const box = section.getBoundingClientRect();
-    window.scrollTo({ top: Math.max(0, window.scrollY + box.top + box.height * place.share), behavior: "instant" });
+    const top = Math.max(0, window.scrollY + box.top + box.height * place.share);
+    if (window.LehScroll) window.LehScroll.to(top, true);
+    else window.scrollTo({ top, behavior: "instant" });
   };
 
   const watchSwitch = () => {
@@ -94,8 +96,9 @@
     window.addEventListener("resize", sync);
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-      window.scrollTo({ top: 0, behavior: motion });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.LehScroll) window.LehScroll.to(0, reduce);
+      else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       history.replaceState(null, "", `${location.pathname}#top`);
     });
   };

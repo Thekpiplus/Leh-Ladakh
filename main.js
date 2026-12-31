@@ -58,6 +58,10 @@ const setMenu = (open) => {
   const menuLabel = toggle.querySelector(".nav-toggle-label");
   menuLabel.textContent = open ? pick("Close", "ปิด") : pick("Menu", "เมนู");
   document.body.style.overflow = open ? "hidden" : "";
+  if (window.LehScroll) {
+    if (open) window.LehScroll.lock();
+    else window.LehScroll.unlock();
+  }
 };
 
 toggle.addEventListener("click", () => {
