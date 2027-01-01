@@ -931,14 +931,6 @@ html[data-lang="th"] .en {
   display: none !important;
 }
 
-html:lang(th) :is(h1, h2, .story h1) {
-  font-weight: 400;
-}
-
-html:lang(th) :is(h3, .people-name, .notes summary, .sign-list li, .story-next strong) {
-  font-weight: 500;
-}
-
 html:lang(th) h1 {
   max-width: min(12em, 100%);
 }

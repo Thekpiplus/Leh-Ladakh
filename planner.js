@@ -480,7 +480,7 @@ function buildPlan(raw) {
   let streak = 0;
   let warnedStreak = false;
   for (const id of ids) {
-    const hard = catalog[id].kind === "high" || catalog[id].kind === "road";
+    const hard = catalog[id].kind === "high";
     streak = hard ? streak + 1 : 0;
     if (streak >= 3 && !warnedStreak) {
       warnings.push({
@@ -553,9 +553,4 @@ function buildPlan(raw) {
   };
 }
 
-const api = { buildPlan, minDays };
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = api;
-} else {
-  window.LehPlan = api;
-}
+window.LehPlan = { buildPlan, minDays };

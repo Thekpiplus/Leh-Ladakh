@@ -303,6 +303,10 @@ function buildEnglish(html, file) {
   body = body.replace(/<p class="([^"]*)" data-th-h1>([\s\S]*?)<\/p>\s*<h1>(\s*)/, '<h1 class="has-lead"><span class="$1 h1-lead">$2</span> ');
   body = body.replace(/<title[^>]*>[\s\S]*?<\/title>/, () => `<title>${titleEn}</title>`);
   body = body.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by .github/scripts/build-thai.cjs. Edit the matching page in src/ instead. -->");
+  body = body.replace(
+    /family=IBM\+Plex\+Sans\+Thai\+Looped:wght@400;500&family=Noto\+Serif\+Thai:wght@300;400;500&family=Taviraj:ital,wght@0,400;0,500;1,400&/,
+    ""
+  );
 
   body = body.replace(TAG, (tag) => {
     let t = tag;

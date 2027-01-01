@@ -1,12 +1,10 @@
+/* Homepage planner and the note to Tashi, Tengeleck, and Isara. */
 const PEOPLE = [
   { name: "Tashi", th: "ทาชิ", wa: "919596824268" },
   { name: "Tengeleck", th: "เต็งเกเล็ก", wa: "918899114489" },
   { name: "Isara", th: "อิศรา", wa: "66826356266" },
 ];
 
-const header = document.querySelector(".site-header");
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector("#site-nav");
 const form = document.querySelector("#planner");
 const requestForm = document.querySelector("#request");
 const daysInput = document.querySelector("#days-range");
@@ -19,8 +17,6 @@ const arrivalDate = document.querySelector("#arrival-date");
 const departureDate = document.querySelector("#departure-date");
 
 const PLACES = ["sham", "monasteries", "nubra", "pangong", "moriri"];
-
-document.querySelector("#year").textContent = String(new Date().getFullYear());
 
 const seasonLines = [
   { en: "January: the passes are shut. If you are in Leh, we drive in town.", th: "มกราคม: ช่องเขาปิด หากคุณอยู่ Leh เราขับในเมือง" },
@@ -44,59 +40,6 @@ if (seasonLine) {
 
 const nowMonth = document.querySelector(`[data-month="${new Date().getMonth()}"]`);
 if (nowMonth) nowMonth.classList.add("is-now");
-
-const setHeader = () => {
-  header.classList.toggle("is-solid", window.scrollY > 24);
-};
-setHeader();
-window.addEventListener("scroll", setHeader, { passive: true });
-
-const setMenu = (open) => {
-  nav.classList.toggle("is-open", open);
-  header.classList.toggle("is-open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  const menuLabel = toggle.querySelector(".nav-toggle-label");
-  menuLabel.textContent = open ? pick("Close", "ปิด") : pick("Menu", "เมนู");
-  document.body.style.overflow = open ? "hidden" : "";
-  if (window.LehScroll) {
-    if (open) window.LehScroll.lock();
-    else window.LehScroll.unlock();
-  }
-};
-
-toggle.addEventListener("click", () => {
-  setMenu(!nav.classList.contains("is-open"));
-});
-
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenu(false));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenu(false);
-});
-
-const sections = [...nav.querySelectorAll('a[href^="#"]')]
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-const spy = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      nav.querySelectorAll('a[href^="#"]').forEach((link) => {
-        if (link.getAttribute("href") === `#${entry.target.id}`) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    });
-  },
-  { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-);
-
-sections.forEach((section) => spy.observe(section));
 
 const meters = (value) => `${Math.round(value).toLocaleString("en-IN")} m`;
 
